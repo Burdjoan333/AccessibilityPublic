@@ -1,0 +1,39 @@
+{
+  "name": "accessibility-testing-framework",
+  "version": "1.0.0",
+  "description": "Comprehensive accessibility testing framework with automated testing tools",
+  "main": "index.js",
+  "scripts": {
+    "test:accessibility": "npm run test:axe && npm run test:pa11y",
+    "test:axe": "node tests/axe-tests.js",
+    "test:pa11y": "pa11y-ci --config .pa11yrc",
+    "test:lighthouse": "lighthouse --only-categories=accessibility --output=html --output-path=./reports/lighthouse.html",
+    "test:url": "node tests/test-url.js",
+    "test:file": "node tests/test-file.js",
+    "report": "node tests/generate-report.js",
+    "verify": "node tests/verify-install.js"
+  },
+  "keywords": [
+    "accessibility",
+    "a11y",
+    "wcag",
+    "testing",
+    "axe",
+    "pa11y",
+    "lighthouse"
+  ],
+  "author": "",
+  "license": "ISC",
+  "dependencies": {
+    "axe-core": "^4.6.0",
+    "axe-puppeteer": "^4.6.0",
+    "pa11y": "^6.2.3",
+    "pa11y-ci": "^3.0.1",
+    "puppeteer": "^19.0.0",
+    "lighthouse": "^10.0.0",
+    "chalk": "^4.1.2"
+  },
+  "devDependencies": {
+    "html-validator": "^6.0.0"
+  }
+}
