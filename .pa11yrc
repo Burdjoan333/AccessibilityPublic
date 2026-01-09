@@ -1,0 +1,22 @@
+{
+  "defaults": {
+    "timeout": 30000,
+    "wait": 1000,
+    "chromeLaunchConfig": {
+      "args": ["--no-sandbox", "--disable-setuid-sandbox"]
+    }
+  },
+  "urls": [
+    "http://localhost:3000"
+  ],
+  "standard": "WCAG2AA",
+  "level": "error",
+  "reporters": [
+    "cli",
+    "json"
+  ],
+  "ignore": [
+    "notice",
+    "warning"
+  ]
+}
