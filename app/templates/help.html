@@ -1,0 +1,178 @@
+{% extends "base.html" %}
+
+{% block title %}Help - Web Accessibility Scanner{% endblock %}
+
+{% block content %}
+<div class="row">
+    <div class="col-lg-8 mx-auto">
+        <h1 class="mb-4">Help & Documentation</h1>
+
+        <div class="card mb-4">
+            <div class="card-body">
+                <h5 class="card-title">Getting Started</h5>
+                <p>Follow these steps to scan your website for accessibility issues:</p>
+                <ol>
+                    <li>Choose your scan method: URL or File Upload</li>
+                    <li>For URL scanning: Enter the complete website URL (including http:// or https://)</li>
+                    <li>For file upload: Select an HTML file from your computer</li>
+                    <li>Click the scan button and wait for results</li>
+                    <li>Review the detailed report and recommendations</li>
+                </ol>
+            </div>
+        </div>
+
+        <div class="card mb-4">
+            <div class="card-body">
+                <h5 class="card-title">Understanding Your Results</h5>
+                
+                <h6 class="mt-3">Compliance Score</h6>
+                <p>
+                    The compliance score is calculated based on the number and severity of issues found:
+                </p>
+                <ul>
+                    <li><strong>95-100 (Excellent):</strong> No critical issues, minimal problems detected</li>
+                    <li><strong>80-94 (Good):</strong> No critical issues, some moderate issues to address</li>
+                    <li><strong>60-79 (Fair):</strong> Some issues that should be fixed for better compliance</li>
+                    <li><strong>Below 60 (Poor):</strong> Significant issues requiring immediate attention</li>
+                </ul>
+
+                <h6 class="mt-3">Issue Severity Levels</h6>
+                <ul>
+                    <li><strong class="text-danger">Critical:</strong> Must be fixed - blocks accessibility for many users</li>
+                    <li><strong class="text-warning">Moderate:</strong> Should be fixed - impacts usability</li>
+                    <li><strong class="text-info">Minor:</strong> Nice to fix - improves overall accessibility</li>
+                </ul>
+
+                <h6 class="mt-3">WCAG Levels</h6>
+                <ul>
+                    <li><strong>Level A:</strong> Minimum level of conformance - must be satisfied</li>
+                    <li><strong>Level AA:</strong> Recommended level - addresses major barriers</li>
+                    <li><strong>Level AAA:</strong> Highest level - additional enhancements</li>
+                </ul>
+            </div>
+        </div>
+
+        <div class="card mb-4">
+            <div class="card-body">
+                <h5 class="card-title">Common Issues & Fixes</h5>
+                
+                <h6 class="mt-3">1. Missing Alt Text on Images</h6>
+                <p><strong>Issue:</strong> Images without alt attributes</p>
+                <p><strong>Fix:</strong></p>
+                <pre class="bg-light p-2"><code>&lt;!-- Bad --&gt;
+&lt;img src="logo.png"&gt;
+
+&lt;!-- Good --&gt;
+&lt;img src="logo.png" alt="Company Logo"&gt;
+
+&lt;!-- Decorative images --&gt;
+&lt;img src="decoration.png" alt=""&gt;</code></pre>
+
+                <h6 class="mt-3">2. Form Inputs Without Labels</h6>
+                <p><strong>Issue:</strong> Input fields lacking associated labels</p>
+                <p><strong>Fix:</strong></p>
+                <pre class="bg-light p-2"><code>&lt;!-- Bad --&gt;
+&lt;input type="text" name="email"&gt;
+
+&lt;!-- Good --&gt;
+&lt;label for="email"&gt;Email Address:&lt;/label&gt;
+&lt;input type="text" id="email" name="email"&gt;
+
+&lt;!-- Alternative with ARIA --&gt;
+&lt;input type="text" name="email" aria-label="Email Address"&gt;</code></pre>
+
+                <h6 class="mt-3">3. Missing Page Language</h6>
+                <p><strong>Issue:</strong> HTML element without lang attribute</p>
+                <p><strong>Fix:</strong></p>
+                <pre class="bg-light p-2"><code>&lt;!-- Bad --&gt;
+&lt;html&gt;
+
+&lt;!-- Good --&gt;
+&lt;html lang="en"&gt;</code></pre>
+
+                <h6 class="mt-3">4. Improper Heading Structure</h6>
+                <p><strong>Issue:</strong> Skipping heading levels or missing h1</p>
+                <p><strong>Fix:</strong></p>
+                <pre class="bg-light p-2"><code>&lt;!-- Bad --&gt;
+&lt;h1&gt;Main Title&lt;/h1&gt;
+&lt;h3&gt;Subtitle&lt;/h3&gt;
+
+&lt;!-- Good --&gt;
+&lt;h1&gt;Main Title&lt;/h1&gt;
+&lt;h2&gt;Subtitle&lt;/h2&gt;
+&lt;h3&gt;Sub-subtitle&lt;/h3&gt;</code></pre>
+
+                <h6 class="mt-3">5. Non-Descriptive Link Text</h6>
+                <p><strong>Issue:</strong> Links with "click here" or "read more"</p>
+                <p><strong>Fix:</strong></p>
+                <pre class="bg-light p-2"><code>&lt;!-- Bad --&gt;
+&lt;a href="article.html"&gt;Click here&lt;/a&gt;
+
+&lt;!-- Good --&gt;
+&lt;a href="article.html"&gt;Read our accessibility guide&lt;/a&gt;</code></pre>
+            </div>
+        </div>
+
+        <div class="card mb-4">
+            <div class="card-body">
+                <h5 class="card-title">Best Practices</h5>
+                <ul>
+                    <li>Run scans regularly during development</li>
+                    <li>Fix critical issues first</li>
+                    <li>Test with actual assistive technologies (screen readers, etc.)</li>
+                    <li>Involve users with disabilities in testing</li>
+                    <li>Keep WCAG documentation handy</li>
+                    <li>Make accessibility a part of your development workflow</li>
+                    <li>Educate your team about accessibility importance</li>
+                </ul>
+            </div>
+        </div>
+
+        <div class="card mb-4">
+            <div class="card-body">
+                <h5 class="card-title">Additional Resources</h5>
+                <ul>
+                    <li><a href="https://www.w3.org/WAI/WCAG21/quickref/" target="_blank">WCAG 2.1 Quick Reference</a></li>
+                    <li><a href="https://www.w3.org/WAI/tutorials/" target="_blank">W3C Web Accessibility Tutorials</a></li>
+                    <li><a href="https://webaim.org/" target="_blank">WebAIM: Web Accessibility Resources</a></li>
+                    <li><a href="https://www.a11yproject.com/" target="_blank">The A11Y Project</a></li>
+                    <li><a href="https://developer.mozilla.org/en-US/docs/Web/Accessibility" target="_blank">MDN Accessibility Guide</a></li>
+                </ul>
+            </div>
+        </div>
+
+        <div class="card">
+            <div class="card-body">
+                <h5 class="card-title">Troubleshooting</h5>
+                
+                <h6>Scan fails or times out</h6>
+                <p>
+                    - Ensure the URL is publicly accessible<br>
+                    - Check if the website blocks automated scanners<br>
+                    - Try uploading the HTML file instead
+                </p>
+
+                <h6>File upload doesn't work</h6>
+                <p>
+                    - Ensure the file is valid HTML (.html or .htm)<br>
+                    - Check file size is under 16MB<br>
+                    - Make sure the HTML is well-formed
+                </p>
+
+                <h6>Too many issues reported</h6>
+                <p>
+                    - Start with critical issues first<br>
+                    - Group similar issues and fix them together<br>
+                    - Some issues may be false positives - use judgment
+                </p>
+            </div>
+        </div>
+
+        <div class="text-center mt-4">
+            <a href="{{ url_for('main.index') }}" class="btn btn-primary">
+                <i class="bi bi-arrow-left"></i> Back to Scanner
+            </a>
+        </div>
+    </div>
+</div>
+{% endblock %}

@@ -1,0 +1,205 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Sample Accessible Web Page</title>
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            max-width: 800px;
+            margin: 0 auto;
+            padding: 20px;
+            line-height: 1.6;
+        }
+        header {
+            background-color: #0066cc;
+            color: white;
+            padding: 20px;
+            margin-bottom: 20px;
+        }
+        nav ul {
+            list-style: none;
+            padding: 0;
+        }
+        nav li {
+            display: inline;
+            margin-right: 20px;
+        }
+        nav a {
+            color: white;
+            text-decoration: none;
+        }
+        main {
+            margin-bottom: 20px;
+        }
+        .form-group {
+            margin-bottom: 15px;
+        }
+        label {
+            display: block;
+            margin-bottom: 5px;
+            font-weight: bold;
+        }
+        input[type="text"],
+        input[type="email"],
+        textarea {
+            width: 100%;
+            padding: 8px;
+            border: 1px solid #ccc;
+            border-radius: 4px;
+        }
+        button {
+            background-color: #0066cc;
+            color: white;
+            padding: 10px 20px;
+            border: none;
+            border-radius: 4px;
+            cursor: pointer;
+        }
+        button:hover {
+            background-color: #0052a3;
+        }
+        .info-box {
+            background-color: #f0f0f0;
+            padding: 15px;
+            border-left: 4px solid #0066cc;
+            margin: 20px 0;
+        }
+        footer {
+            background-color: #333;
+            color: white;
+            padding: 20px;
+            text-align: center;
+            margin-top: 40px;
+        }
+    </style>
+</head>
+<body>
+    <header>
+        <h1>Sample Accessible Website</h1>
+        <nav aria-label="Main Navigation">
+            <ul>
+                <li><a href="#home">Home</a></li>
+                <li><a href="#about">About</a></li>
+                <li><a href="#services">Services</a></li>
+                <li><a href="#contact">Contact</a></li>
+            </ul>
+        </nav>
+    </header>
+
+    <main>
+        <section id="home">
+            <h2>Welcome to Our Website</h2>
+            <p>
+                This is a sample web page designed to demonstrate good accessibility practices
+                following WCAG 2.1 guidelines.
+            </p>
+            <img src="team-photo.jpg" alt="Our diverse team of professionals working together in an office" width="600" height="400">
+        </section>
+
+        <section id="about">
+            <h2>About Us</h2>
+            <p>
+                We are committed to creating accessible web experiences for all users,
+                regardless of their abilities or disabilities.
+            </p>
+            
+            <h3>Our Mission</h3>
+            <p>
+                To make the internet a more inclusive place by following web accessibility
+                best practices and standards.
+            </p>
+
+            <div class="info-box" role="complementary" aria-label="Key Statistics">
+                <h4>Key Statistics</h4>
+                <ul>
+                    <li>Over 15% of the world's population has some form of disability</li>
+                    <li>Accessible websites reach a wider audience</li>
+                    <li>Good accessibility improves SEO and usability for everyone</li>
+                </ul>
+            </div>
+        </section>
+
+        <section id="services">
+            <h2>Our Services</h2>
+            <h3>Web Accessibility Consulting</h3>
+            <p>
+                We help organizations audit and improve their web accessibility compliance.
+                <a href="services.html">Learn more about our accessibility consulting services</a>.
+            </p>
+
+            <h3>Training and Education</h3>
+            <p>
+                We offer comprehensive training programs to help your team understand and
+                implement accessibility best practices.
+            </p>
+
+            <table>
+                <caption>Service Comparison</caption>
+                <thead>
+                    <tr>
+                        <th scope="col">Service</th>
+                        <th scope="col">Duration</th>
+                        <th scope="col">Price</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    <tr>
+                        <th scope="row">Basic Audit</th>
+                        <td>1 week</td>
+                        <td>$2,000</td>
+                    </tr>
+                    <tr>
+                        <th scope="row">Comprehensive Audit</th>
+                        <td>2 weeks</td>
+                        <td>$5,000</td>
+                    </tr>
+                    <tr>
+                        <th scope="row">Training Session</th>
+                        <td>1 day</td>
+                        <td>$1,500</td>
+                    </tr>
+                </tbody>
+            </table>
+        </section>
+
+        <section id="contact">
+            <h2>Contact Us</h2>
+            <p>
+                Have questions about web accessibility? Fill out the form below and we'll
+                get back to you as soon as possible.
+            </p>
+
+            <form action="/submit" method="post">
+                <div class="form-group">
+                    <label for="name">Full Name <span aria-label="required">*</span></label>
+                    <input type="text" id="name" name="name" required>
+                </div>
+
+                <div class="form-group">
+                    <label for="email">Email Address <span aria-label="required">*</span></label>
+                    <input type="email" id="email" name="email" required>
+                </div>
+
+                <div class="form-group">
+                    <label for="message">Message <span aria-label="required">*</span></label>
+                    <textarea id="message" name="message" rows="5" required></textarea>
+                </div>
+
+                <div class="form-group">
+                    <button type="submit">Send Message</button>
+                </div>
+            </form>
+        </section>
+    </main>
+
+    <footer>
+        <p>&copy; 2024 Accessible Web Solutions. All rights reserved.</p>
+        <p>
+            <a href="privacy.html" style="color: #99ccff;">Privacy Policy</a> |
+            <a href="accessibility.html" style="color: #99ccff;">Accessibility Statement</a>
+        </p>
+    </footer>
+</body>
+</html>
