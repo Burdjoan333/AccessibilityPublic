@@ -1,0 +1,132 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Sample Page for Accessibility Testing</title>
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            max-width: 800px;
+            margin: 0 auto;
+            padding: 20px;
+            line-height: 1.6;
+        }
+        
+        header {
+            background: #667eea;
+            color: white;
+            padding: 20px;
+            margin-bottom: 30px;
+            border-radius: 8px;
+        }
+        
+        /* Intentional accessibility issues for testing */
+        .low-contrast {
+            color: #ccc;
+            background: #fff;
+        }
+        
+        button {
+            background: #667eea;
+            color: white;
+            border: none;
+            padding: 10px 20px;
+            cursor: pointer;
+            border-radius: 4px;
+        }
+    </style>
+</head>
+<body>
+    <header>
+        <h1>Sample Page for Accessibility Testing</h1>
+        <p>Use this page to test the Accessibility Testing Application</p>
+    </header>
+
+    <main>
+        <section>
+            <h2>About This Page</h2>
+            <p>This sample HTML file contains both good and intentionally problematic accessibility practices to help you test the application.</p>
+        </section>
+
+        <section>
+            <h2>Good Practices Examples</h2>
+            
+            <h3>Semantic HTML</h3>
+            <p>This page uses semantic HTML5 elements like header, main, section, and article.</p>
+            
+            <h3>Proper Heading Structure</h3>
+            <p>Headings are used in sequential order (h1, h2, h3) without skipping levels.</p>
+            
+            <h3>Alt Text for Images</h3>
+            <img src="placeholder.jpg" alt="A descriptive text explaining what the image shows" width="200" height="150">
+            
+            <h3>Labeled Form Fields</h3>
+            <form>
+                <label for="name">Name:</label>
+                <input type="text" id="name" name="name">
+                
+                <label for="email">Email:</label>
+                <input type="email" id="email" name="email">
+                
+                <button type="submit">Submit Form</button>
+            </form>
+        </section>
+
+        <section>
+            <h2>Accessibility Issues to Find</h2>
+            <p>The following elements have intentional accessibility problems:</p>
+
+            <h3>Issue 1: Image Without Alt Text</h3>
+            <img src="no-alt-text.jpg" width="200" height="150">
+            <p><em>This image is missing alt text</em></p>
+
+            <h3>Issue 2: Low Color Contrast</h3>
+            <p class="low-contrast">This text has insufficient color contrast and may be hard to read for users with visual impairments.</p>
+
+            <h3>Issue 3: Unlabeled Form Input</h3>
+            <form>
+                <input type="text" placeholder="This input has no label">
+                <button>Click</button>
+            </form>
+
+            <h3>Issue 4: Empty Link</h3>
+            <a href="#"></a>
+
+            <h3>Issue 5: Button Without Text</h3>
+            <button></button>
+
+            <h3>Issue 6: Table Without Headers</h3>
+            <table border="1">
+                <tr>
+                    <td>Product</td>
+                    <td>Price</td>
+                    <td>Quantity</td>
+                </tr>
+                <tr>
+                    <td>Widget</td>
+                    <td>$10</td>
+                    <td>5</td>
+                </tr>
+            </table>
+        </section>
+
+        <section>
+            <h2>Try Testing This Page</h2>
+            <ol>
+                <li>Save this file to your computer</li>
+                <li>Go to the Accessibility Testing Application</li>
+                <li>Select "Test HTML" option</li>
+                <li>Upload this file or paste its contents</li>
+                <li>Click "Run Accessibility Test"</li>
+                <li>Review the violations found</li>
+            </ol>
+        </section>
+    </main>
+
+    <footer style="margin-top: 40px; padding-top: 20px; border-top: 2px solid #ddd;">
+        <p>Sample page created for the Accessibility Testing Application</p>
+        <p>This page intentionally contains accessibility issues for testing purposes.</p>
+    </footer>
+</body>
+</html>
