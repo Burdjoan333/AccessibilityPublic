@@ -1,0 +1,33 @@
+{
+  "name": "accessibility-test-cases",
+  "version": "1.0.0",
+  "description": "Comprehensive accessibility test cases and examples for WCAG compliance testing",
+  "main": "examples/basic-testing.js",
+  "scripts": {
+    "test": "node examples/automated-suite.js",
+    "test:basic": "node examples/basic-testing.js",
+    "test:keyboard": "node ../Accessibilitytesting/bin/cli.js scan test-cases/keyboard-navigation/",
+    "test:contrast": "node ../Accessibilitytesting/bin/cli.js scan test-cases/color-contrast/",
+    "test:images": "node ../Accessibilitytesting/bin/cli.js scan test-cases/images-alt-text/",
+    "test:forms": "node ../Accessibilitytesting/bin/cli.js scan test-cases/forms-labels/"
+  },
+  "keywords": [
+    "accessibility",
+    "a11y",
+    "wcag",
+    "testing",
+    "examples",
+    "test-cases",
+    "education"
+  ],
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/Burdjoan333/AccessibilityPublic.git"
+  },
+  "author": "",
+  "license": "MIT",
+  "devDependencies": {},
+  "peerDependencies": {
+    "accessibility-testing-tool": "^1.0.0"
+  }
+}

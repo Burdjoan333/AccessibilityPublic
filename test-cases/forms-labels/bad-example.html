@@ -1,0 +1,212 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Bad Example: Forms and Labels</title>
+  <style>
+    body {
+      font-family: Arial, sans-serif;
+      max-width: 800px;
+      margin: 40px auto;
+      padding: 20px;
+      line-height: 1.6;
+    }
+    
+    .form-group {
+      margin-bottom: 20px;
+    }
+    
+    input, select, textarea {
+      width: 100%;
+      padding: 8px;
+      font-size: 16px;
+      border: 1px solid #ddd;
+    }
+    
+    *:focus {
+      outline: none; /* BAD: Removes focus indicator */
+    }
+    
+    button {
+      background: #87CEEB;
+      color: white;
+      border: none;
+      padding: 12px 24px;
+      font-size: 16px;
+      cursor: pointer;
+    }
+  </style>
+</head>
+<body>
+  <header>
+    <h1>Bad Example: Forms and Labels</h1>
+  </header>
+  
+  <main>
+    <section>
+      <h2>Inaccessible Form Implementation</h2>
+      <p>This page demonstrates common form accessibility problems.</p>
+      
+      <h3>❌ What Makes This Bad:</h3>
+      <ul>
+        <li><strong>Missing Labels:</strong> Inputs without proper labels</li>
+        <li><strong>Placeholder as Label:</strong> Using placeholders instead of labels</li>
+        <li><strong>No Error Messages:</strong> Failed validation with no explanation</li>
+        <li><strong>Poor Grouping:</strong> Related inputs not grouped</li>
+        <li><strong>No Required Indicators:</strong> Can't tell which fields are required</li>
+        <li><strong>Generic Errors:</strong> Vague error messages</li>
+      </ul>
+    </section>
+    
+    <form id="contact-form">
+      <h3>Contact Information</h3>
+      
+      <!-- BAD: No label, only placeholder -->
+      <div class="form-group">
+        <input 
+          type="text" 
+          name="fullname" 
+          placeholder="Full Name *">
+      </div>
+      
+      <!-- BAD: Label not associated with input -->
+      <div class="form-group">
+        <div>Email Address *</div>
+        <input type="email" name="email">
+      </div>
+      
+      <!-- BAD: No label at all -->
+      <div class="form-group">
+        <input type="tel" name="phone" placeholder="Phone">
+      </div>
+      
+      <!-- BAD: Empty label -->
+      <div class="form-group">
+        <label></label>
+        <select name="country">
+          <option value="">Country *</option>
+          <option value="us">United States</option>
+          <option value="ca">Canada</option>
+          <option value="uk">United Kingdom</option>
+        </select>
+      </div>
+      
+      <!-- BAD: No label for textarea -->
+      <div class="form-group">
+        <textarea name="message" placeholder="Your message here *" rows="5"></textarea>
+      </div>
+      
+      <!-- BAD: Radio buttons not grouped, no fieldset -->
+      <div class="form-group">
+        <div>Contact Preference *</div>
+        <div>
+          <!-- BAD: Label not associated -->
+          <input type="radio" name="contact" value="email">
+          <span>Email</span>
+        </div>
+        <div>
+          <input type="radio" name="contact" value="phone">
+          <span>Phone</span>
+        </div>
+        <div>
+          <input type="radio" name="contact" value="either">
+          <span>Either</span>
+        </div>
+      </div>
+      
+      <!-- BAD: Checkboxes with no labels -->
+      <div class="form-group">
+        <div>Interests</div>
+        <input type="checkbox" name="interest1" value="web"> Web Development<br>
+        <input type="checkbox" name="interest2" value="mobile"> Mobile Development<br>
+        <input type="checkbox" name="interest3" value="accessibility"> Accessibility<br>
+      </div>
+      
+      <!-- BAD: Checkbox with no label association -->
+      <div class="form-group">
+        <input type="checkbox" name="terms">
+        <span>I agree to the terms *</span>
+      </div>
+      
+      <!-- BAD: Button with no accessible name for icon-only -->
+      <div class="form-group">
+        <button type="submit">Submit</button>
+        <button type="reset" style="background: #ddd; color: #999;">🔄</button>
+      </div>
+      
+      <!-- BAD: Error message not associated with field -->
+      <div id="error-message" style="display: none; color: red;">
+        Please fix the errors
+      </div>
+    </form>
+    
+    <!-- BAD: Additional accessibility issues -->
+    <section style="margin-top: 40px;">
+      <h3>More Form Issues</h3>
+      
+      <!-- BAD: No autocomplete -->
+      <div class="form-group">
+        <span>Credit Card Number</span><br>
+        <input type="text" name="cc">
+      </div>
+      
+      <!-- BAD: Title attribute used instead of label -->
+      <div class="form-group">
+        <input type="text" name="username" title="Enter your username">
+      </div>
+      
+      <!-- BAD: Aria-label on div instead of input -->
+      <div class="form-group" aria-label="Password field">
+        <input type="password" name="password">
+      </div>
+      
+      <!-- BAD: Multiple inputs, one label -->
+      <div class="form-group">
+        <label>Date of Birth</label><br>
+        <input type="text" name="month" placeholder="MM" style="width: 60px;">
+        <input type="text" name="day" placeholder="DD" style="width: 60px;">
+        <input type="text" name="year" placeholder="YYYY" style="width: 80px;">
+      </div>
+      
+      <!-- BAD: Required attribute without visual indicator -->
+      <div class="form-group">
+        <span>ZIP Code</span><br>
+        <input type="text" name="zip" required>
+      </div>
+      
+      <!-- BAD: Disabled input with important information -->
+      <div class="form-group">
+        <span>Account Type</span><br>
+        <input type="text" value="Premium Member" disabled>
+      </div>
+      
+      <!-- BAD: Hidden label -->
+      <div class="form-group">
+        <label style="display: none;">Secret Field</label>
+        <input type="text" name="secret">
+      </div>
+    </section>
+  </main>
+  
+  <footer style="margin-top: 40px; padding-top: 20px; border-top: 1px solid #ddd;">
+    <p>&copy; 2024 Accessibility Test Cases</p>
+  </footer>
+  
+  <script>
+    // BAD: Client-side validation with poor accessibility
+    const form = document.getElementById('contact-form');
+    
+    form.addEventListener('submit', function(e) {
+      e.preventDefault();
+      
+      // BAD: Generic error message not associated with specific fields
+      const errorDiv = document.getElementById('error-message');
+      errorDiv.style.display = 'block';
+      
+      // BAD: No focus management, no specific error messages
+      alert('Form has errors'); // BAD: Using alert instead of accessible error messages
+    });
+  </script>
+</body>
+</html>

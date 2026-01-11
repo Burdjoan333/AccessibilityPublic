@@ -1,0 +1,302 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Bad Example: Color Contrast</title>
+  <style>
+    body {
+      font-family: Arial, sans-serif;
+      max-width: 800px;
+      margin: 40px auto;
+      padding: 20px;
+      line-height: 1.6;
+      background: #ffffff;
+      color: #212121;
+    }
+    
+    .example-box {
+      padding: 20px;
+      margin: 20px 0;
+      border-radius: 5px;
+    }
+    
+    /* BAD: Insufficient contrast examples */
+    .bad-light-text {
+      background: #ffffff;
+      color: #CCCCCC; /* Contrast ratio: 1.6:1 - FAILS AA (needs 4.5:1) */
+    }
+    
+    .bad-grey-on-grey {
+      background: #DDDDDD;
+      color: #999999; /* Contrast ratio: 2.3:1 - FAILS AA */
+    }
+    
+    .bad-blue-button {
+      background: #87CEEB; /* Sky blue */
+      color: #ffffff; /* Contrast ratio: 1.8:1 - FAILS AA (needs 4.5:1) */
+      border: none;
+      padding: 12px 24px;
+      font-size: 16px;
+      cursor: pointer;
+      margin: 5px;
+    }
+    
+    .bad-yellow-button {
+      background: #FFFF00; /* Yellow */
+      color: #FFFFFF; /* Contrast ratio: 1.1:1 - FAILS AA */
+      border: none;
+      padding: 12px 24px;
+      font-size: 16px;
+      cursor: pointer;
+      margin: 5px;
+    }
+    
+    .bad-link {
+      color: #FFA500; /* Orange - Contrast ratio: 2.0:1 - FAILS AA */
+    }
+    
+    .bad-green-text {
+      background: #90EE90; /* Light green */
+      color: #98FB98; /* Pale green - Contrast ratio: 1.1:1 - FAILS AA */
+    }
+    
+    /* BAD: Focus indicators with poor contrast */
+    button:focus, a:focus, input:focus {
+      outline: 1px solid #E0E0E0; /* Barely visible */
+    }
+    
+    .bad-info-card {
+      background: #E3F2FD; /* Light blue */
+      color: #90CAF9; /* Lighter blue - Contrast ratio: 1.8:1 - FAILS AA */
+      padding: 15px;
+      margin: 15px 0;
+      border-left: 4px solid #BBDEFB; /* Also poor contrast */
+    }
+    
+    .bad-error-card {
+      background: #FFEBEE; /* Light pink */
+      color: #EF9A9A; /* Light red - Contrast ratio: 2.1:1 - FAILS AA */
+      padding: 15px;
+      margin: 15px 0;
+    }
+    
+    /* BAD: Form inputs with insufficient contrast */
+    .bad-input {
+      border: 1px solid #E0E0E0; /* Contrast ratio: 1.3:1 - FAILS 3:1 UI requirement */
+      padding: 8px;
+      font-size: 16px;
+      color: #AAAAAA; /* Poor text contrast too */
+      background: #F5F5F5;
+    }
+    
+    .bad-input::placeholder {
+      color: #DDDDDD; /* Extremely low contrast */
+    }
+    
+    .bad-disabled-button {
+      background: #F0F0F0;
+      color: #D0D0D0; /* Contrast ratio: 1.4:1 - FAILS */
+      border: 1px solid #E0E0E0;
+      padding: 12px 24px;
+      font-size: 16px;
+      cursor: not-allowed;
+      margin: 5px;
+    }
+    
+    table {
+      width: 100%;
+      border-collapse: collapse;
+      margin: 20px 0;
+    }
+    
+    th {
+      background: #B3E5FC; /* Light blue */
+      color: #E1F5FE; /* Even lighter blue - Contrast ratio: 1.2:1 - FAILS */
+      padding: 12px;
+      text-align: left;
+    }
+    
+    td {
+      background: #ffffff;
+      color: #BDBDBD; /* Light grey - Contrast ratio: 2.8:1 - FAILS */
+      padding: 12px;
+      border: 1px solid #F0F0F0; /* Barely visible border */
+    }
+    
+    .bad-dark-bg {
+      background: #424242; /* Dark grey */
+      color: #616161; /* Medium grey - Contrast ratio: 1.8:1 - FAILS */
+    }
+  </style>
+</head>
+<body>
+  <header>
+    <h1>Bad Example: Color Contrast</h1>
+  </header>
+  
+  <main>
+    <section>
+      <h2>Inaccessible Color Contrast</h2>
+      <p>This page demonstrates common color contrast problems that fail WCAG standards.</p>
+      
+      <h3>❌ What Makes This Bad:</h3>
+      <ul>
+        <li><strong>Insufficient Contrast:</strong> Text doesn't meet 4.5:1 minimum for normal text</li>
+        <li><strong>Poor UI Contrast:</strong> Buttons and form inputs below 3:1 threshold</li>
+        <li><strong>Invisible Focus:</strong> Focus indicators barely visible</li>
+        <li><strong>Difficult to Read:</strong> Especially for users with low vision or color blindness</li>
+        <li><strong>Light on Light:</strong> Similar colors that blend together</li>
+      </ul>
+    </section>
+    
+    <section>
+      <h3>Low Contrast Text Examples</h3>
+      
+      <div class="example-box bad-light-text">
+        <h4>Light Grey Text (Ratio: 1.6:1)</h4>
+        <p>This text is very difficult to read because the light grey color doesn't have enough contrast against the white background. Users with low vision or color vision deficiencies will struggle to read this content.</p>
+      </div>
+      
+      <div class="example-box bad-grey-on-grey">
+        <h4>Grey on Grey (Ratio: 2.3:1)</h4>
+        <p>This combination of grey text on a grey background fails accessibility standards. The contrast ratio is far below the required 4.5:1 for normal text.</p>
+      </div>
+      
+      <div class="example-box bad-green-text">
+        <h4>Light Green on Light Green (Ratio: 1.1:1)</h4>
+        <p>Similar colors for text and background make this nearly impossible to read. This is one of the worst possible contrast combinations.</p>
+      </div>
+      
+      <div class="example-box bad-dark-bg">
+        <h4>Medium Grey on Dark Grey (Ratio: 1.8:1)</h4>
+        <p>Even with a dark background, using medium grey text results in poor contrast. This fails to meet accessibility standards and is difficult to read.</p>
+      </div>
+    </section>
+    
+    <section>
+      <h3>Poor Contrast Interactive Elements</h3>
+      
+      <h4>Buttons with Low Contrast</h4>
+      <button class="bad-blue-button">Light Blue Button (1.8:1)</button>
+      <button class="bad-yellow-button">Yellow Button (1.1:1)</button>
+      <button class="bad-disabled-button" disabled>Disabled Button (1.4:1)</button>
+      <p style="color: #999;">Even disabled buttons should maintain minimum contrast ratios.</p>
+      
+      <h4>Links with Poor Contrast</h4>
+      <p>Visit our <a href="#" class="bad-link">accessibility guidelines</a> for more information. This link color has only 2.0:1 contrast ratio.</p>
+    </section>
+    
+    <section>
+      <h3>Status Messages with Poor Contrast</h3>
+      
+      <div class="bad-info-card">
+        <strong>Information:</strong> This info message has a contrast ratio of only 1.8:1, making it very difficult to read.
+      </div>
+      
+      <div class="bad-error-card">
+        <strong>Error:</strong> This error message has a 2.1:1 contrast ratio. Critical error messages should be highly visible!
+      </div>
+    </section>
+    
+    <section>
+      <h3>Form Elements with Insufficient Contrast</h3>
+      <form>
+        <div style="margin-bottom: 15px;">
+          <label for="name" style="display: block; margin-bottom: 5px; color: #AAAAAA;">
+            Name (label is hard to read):
+          </label>
+          <input type="text" id="name" class="bad-input" placeholder="Hard to see placeholder">
+        </div>
+        
+        <div style="margin-bottom: 15px;">
+          <label for="email" style="display: block; margin-bottom: 5px; color: #BBBBBB;">
+            Email:
+          </label>
+          <input type="email" id="email" class="bad-input" placeholder="Low contrast border">
+        </div>
+        
+        <button class="bad-blue-button" type="submit">Submit</button>
+      </form>
+      <p style="color: #CCCCCC;">
+        <small>Form inputs and borders have poor contrast, making them hard to identify.</small>
+      </p>
+    </section>
+    
+    <section>
+      <h3>Data Table with Poor Contrast</h3>
+      <table>
+        <thead>
+          <tr>
+            <th>Element</th>
+            <th>Text Color</th>
+            <th>Background</th>
+            <th>Contrast Ratio</th>
+            <th>Status</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td>Light Text</td>
+            <td>#CCCCCC</td>
+            <td>#FFFFFF</td>
+            <td>1.6:1</td>
+            <td>FAILS</td>
+          </tr>
+          <tr>
+            <td>Grey on Grey</td>
+            <td>#999999</td>
+            <td>#DDDDDD</td>
+            <td>2.3:1</td>
+            <td>FAILS</td>
+          </tr>
+          <tr>
+            <td>Blue Button</td>
+            <td>#FFFFFF</td>
+            <td>#87CEEB</td>
+            <td>1.8:1</td>
+            <td>FAILS</td>
+          </tr>
+          <tr>
+            <td>Yellow Button</td>
+            <td>#FFFFFF</td>
+            <td>#FFFF00</td>
+            <td>1.1:1</td>
+            <td>FAILS</td>
+          </tr>
+        </tbody>
+      </table>
+      <p style="color: #AAAAAA;">
+        <small>Table headers and text are all difficult to read due to low contrast.</small>
+      </p>
+    </section>
+    
+    <section>
+      <h3>Real-World Impact</h3>
+      <div class="example-box bad-light-text">
+        <h4>Why This Matters</h4>
+        <p>Users with low vision, color blindness, or those viewing on mobile devices in bright sunlight cannot read this content. An estimated 1 in 12 men and 1 in 200 women have some form of color vision deficiency.</p>
+      </div>
+      
+      <div class="example-box bad-grey-on-grey">
+        <p><strong>Older adults</strong> often experience decreased contrast sensitivity, making low contrast text even more difficult to read. As the global population ages, this becomes increasingly important.</p>
+      </div>
+    </section>
+    
+    <section>
+      <h3 style="color: #333;">Testing These Examples</h3>
+      <p>When you run accessibility tests on this page, you should see multiple color contrast violations. Use tools like:</p>
+      <ul>
+        <li>WebAIM Contrast Checker</li>
+        <li>Chrome DevTools (Inspect Element)</li>
+        <li>Axe DevTools Extension</li>
+        <li>The Accessibility Testing Tool from this repository</li>
+      </ul>
+    </section>
+  </main>
+  
+  <footer style="margin-top: 40px; padding-top: 20px; border-top: 1px solid #F0F0F0; color: #DDDDDD;">
+    <p>&copy; 2024 Accessibility Test Cases - This footer text is intentionally hard to read</p>
+  </footer>
+</body>
+</html>
