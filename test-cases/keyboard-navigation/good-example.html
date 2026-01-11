@@ -1,0 +1,327 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Good Example: Keyboard Navigation</title>
+  <style>
+    body {
+      font-family: Arial, sans-serif;
+      max-width: 800px;
+      margin: 40px auto;
+      padding: 20px;
+      line-height: 1.6;
+    }
+    
+    /* Clear focus indicators */
+    a:focus, button:focus, input:focus, textarea:focus {
+      outline: 3px solid #4A90E2;
+      outline-offset: 2px;
+    }
+    
+    .skip-link {
+      position: absolute;
+      top: -40px;
+      left: 0;
+      background: #000;
+      color: #fff;
+      padding: 8px;
+      text-decoration: none;
+      z-index: 100;
+    }
+    
+    .skip-link:focus {
+      top: 0;
+    }
+    
+    nav {
+      background: #333;
+      padding: 10px;
+      margin-bottom: 20px;
+    }
+    
+    nav a {
+      color: white;
+      padding: 10px 15px;
+      text-decoration: none;
+      display: inline-block;
+    }
+    
+    nav a:hover, nav a:focus {
+      background: #555;
+    }
+    
+    button {
+      background: #4A90E2;
+      color: white;
+      border: none;
+      padding: 10px 20px;
+      font-size: 16px;
+      cursor: pointer;
+      margin: 5px;
+    }
+    
+    button:hover {
+      background: #357ABD;
+    }
+    
+    .modal {
+      display: none;
+      position: fixed;
+      top: 50%;
+      left: 50%;
+      transform: translate(-50%, -50%);
+      background: white;
+      padding: 30px;
+      border: 2px solid #333;
+      z-index: 1000;
+      max-width: 500px;
+    }
+    
+    .modal.active {
+      display: block;
+    }
+    
+    .overlay {
+      display: none;
+      position: fixed;
+      top: 0;
+      left: 0;
+      right: 0;
+      bottom: 0;
+      background: rgba(0, 0, 0, 0.5);
+      z-index: 999;
+    }
+    
+    .overlay.active {
+      display: block;
+    }
+    
+    .tabs {
+      border-bottom: 2px solid #ddd;
+      margin-bottom: 20px;
+    }
+    
+    .tab-button {
+      background: none;
+      border: none;
+      padding: 10px 20px;
+      cursor: pointer;
+      border-bottom: 3px solid transparent;
+    }
+    
+    .tab-button[aria-selected="true"] {
+      border-bottom-color: #4A90E2;
+      font-weight: bold;
+    }
+    
+    .tab-panel {
+      display: none;
+    }
+    
+    .tab-panel.active {
+      display: block;
+    }
+  </style>
+</head>
+<body>
+  <!-- Skip link for keyboard users -->
+  <a href="#main-content" class="skip-link">Skip to main content</a>
+  
+  <header>
+    <h1>Good Example: Keyboard Navigation</h1>
+  </header>
+  
+  <nav aria-label="Main navigation">
+    <a href="#home">Home</a>
+    <a href="#about">About</a>
+    <a href="#services">Services</a>
+    <a href="#contact">Contact</a>
+  </nav>
+  
+  <main id="main-content">
+    <section>
+      <h2>Accessible Keyboard Navigation</h2>
+      <p>This page demonstrates proper keyboard navigation patterns. All interactive elements are keyboard accessible.</p>
+      
+      <h3>✅ What Makes This Good:</h3>
+      <ul>
+        <li><strong>Skip Link:</strong> Keyboard users can skip navigation</li>
+        <li><strong>Clear Focus Indicators:</strong> Visible outline when elements receive focus</li>
+        <li><strong>Logical Tab Order:</strong> Elements follow natural reading order</li>
+        <li><strong>No Keyboard Traps:</strong> Users can navigate in and out of all elements</li>
+        <li><strong>Keyboard Event Handlers:</strong> All click handlers have keyboard equivalents</li>
+      </ul>
+    </section>
+    
+    <section>
+      <h3>Interactive Buttons</h3>
+      <p>Try tabbing through these buttons. Each has a clear focus indicator.</p>
+      <button type="button" onclick="alert('Button 1 clicked!')">Button 1</button>
+      <button type="button" onclick="alert('Button 2 clicked!')">Button 2</button>
+      <button type="button" onclick="alert('Button 3 clicked!')">Button 3</button>
+    </section>
+    
+    <section>
+      <h3>Modal Dialog (Keyboard Accessible)</h3>
+      <p>This modal properly traps focus and can be closed with the Escape key.</p>
+      <button id="open-modal" type="button">Open Modal</button>
+      
+      <div class="overlay" id="overlay"></div>
+      <div class="modal" id="modal" role="dialog" aria-labelledby="modal-title" aria-modal="true">
+        <h2 id="modal-title">Modal Dialog</h2>
+        <p>This is a keyboard accessible modal. Focus is trapped within the modal while it's open.</p>
+        <button id="modal-action" type="button">Action Button</button>
+        <button id="close-modal" type="button">Close</button>
+      </div>
+    </section>
+    
+    <section>
+      <h3>Tab Widget (ARIA Pattern)</h3>
+      <p>Use arrow keys to navigate between tabs, Tab key to move to tab panel.</p>
+      
+      <div class="tabs" role="tablist" aria-label="Sample Tabs">
+        <button role="tab" aria-selected="true" aria-controls="panel-1" id="tab-1" class="tab-button">Tab 1</button>
+        <button role="tab" aria-selected="false" aria-controls="panel-2" id="tab-2" class="tab-button" tabindex="-1">Tab 2</button>
+        <button role="tab" aria-selected="false" aria-controls="panel-3" id="tab-3" class="tab-button" tabindex="-1">Tab 3</button>
+      </div>
+      
+      <div id="panel-1" role="tabpanel" aria-labelledby="tab-1" class="tab-panel active">
+        <h4>Panel 1 Content</h4>
+        <p>This is the content for tab 1.</p>
+      </div>
+      
+      <div id="panel-2" role="tabpanel" aria-labelledby="tab-2" class="tab-panel">
+        <h4>Panel 2 Content</h4>
+        <p>This is the content for tab 2.</p>
+      </div>
+      
+      <div id="panel-3" role="tabpanel" aria-labelledby="tab-3" class="tab-panel">
+        <h4>Panel 3 Content</h4>
+        <p>This is the content for tab 3.</p>
+      </div>
+    </section>
+    
+    <section>
+      <h3>Form Elements</h3>
+      <form>
+        <div style="margin-bottom: 15px;">
+          <label for="name">Name:</label><br>
+          <input type="text" id="name" name="name" required>
+        </div>
+        
+        <div style="margin-bottom: 15px;">
+          <label for="email">Email:</label><br>
+          <input type="email" id="email" name="email" required>
+        </div>
+        
+        <div style="margin-bottom: 15px;">
+          <label for="comments">Comments:</label><br>
+          <textarea id="comments" name="comments" rows="4" cols="50"></textarea>
+        </div>
+        
+        <button type="submit">Submit</button>
+      </form>
+    </section>
+  </main>
+  
+  <footer style="margin-top: 40px; padding-top: 20px; border-top: 1px solid #ddd;">
+    <p>&copy; 2024 Accessibility Test Cases</p>
+  </footer>
+  
+  <script>
+    // Modal functionality with keyboard support
+    const openModalBtn = document.getElementById('open-modal');
+    const closeModalBtn = document.getElementById('close-modal');
+    const modal = document.getElementById('modal');
+    const overlay = document.getElementById('overlay');
+    let lastFocusedElement;
+    
+    openModalBtn.addEventListener('click', () => {
+      lastFocusedElement = document.activeElement;
+      modal.classList.add('active');
+      overlay.classList.add('active');
+      closeModalBtn.focus();
+    });
+    
+    function closeModal() {
+      modal.classList.remove('active');
+      overlay.classList.remove('active');
+      if (lastFocusedElement) {
+        lastFocusedElement.focus();
+      }
+    }
+    
+    closeModalBtn.addEventListener('click', closeModal);
+    overlay.addEventListener('click', closeModal);
+    
+    // Close modal with Escape key
+    document.addEventListener('keydown', (e) => {
+      if (e.key === 'Escape' && modal.classList.contains('active')) {
+        closeModal();
+      }
+    });
+    
+    // Trap focus within modal
+    modal.addEventListener('keydown', (e) => {
+      if (e.key === 'Tab' && modal.classList.contains('active')) {
+        const focusableElements = modal.querySelectorAll('button, [href], input, select, textarea, [tabindex]:not([tabindex="-1"])');
+        const firstElement = focusableElements[0];
+        const lastElement = focusableElements[focusableElements.length - 1];
+        
+        if (e.shiftKey && document.activeElement === firstElement) {
+          e.preventDefault();
+          lastElement.focus();
+        } else if (!e.shiftKey && document.activeElement === lastElement) {
+          e.preventDefault();
+          firstElement.focus();
+        }
+      }
+    });
+    
+    // Tab widget keyboard navigation
+    const tabs = document.querySelectorAll('[role="tab"]');
+    const panels = document.querySelectorAll('[role="tabpanel"]');
+    
+    tabs.forEach((tab, index) => {
+      tab.addEventListener('click', () => {
+        switchTab(index);
+      });
+      
+      tab.addEventListener('keydown', (e) => {
+        let newIndex = index;
+        
+        if (e.key === 'ArrowRight') {
+          newIndex = (index + 1) % tabs.length;
+        } else if (e.key === 'ArrowLeft') {
+          newIndex = (index - 1 + tabs.length) % tabs.length;
+        } else if (e.key === 'Home') {
+          newIndex = 0;
+        } else if (e.key === 'End') {
+          newIndex = tabs.length - 1;
+        } else {
+          return;
+        }
+        
+        e.preventDefault();
+        switchTab(newIndex);
+        tabs[newIndex].focus();
+      });
+    });
+    
+    function switchTab(index) {
+      tabs.forEach((tab, i) => {
+        if (i === index) {
+          tab.setAttribute('aria-selected', 'true');
+          tab.removeAttribute('tabindex');
+          panels[i].classList.add('active');
+        } else {
+          tab.setAttribute('aria-selected', 'false');
+          tab.setAttribute('tabindex', '-1');
+          panels[i].classList.remove('active');
+        }
+      });
+    }
+  </script>
+</body>
+</html>

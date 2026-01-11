@@ -1,0 +1,241 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Bad Example: Alt Text for Images</title>
+  <style>
+    body {
+      font-family: Arial, sans-serif;
+      max-width: 800px;
+      margin: 40px auto;
+      padding: 20px;
+      line-height: 1.6;
+    }
+    
+    .example-section {
+      margin: 30px 0;
+      padding: 20px;
+      background: #fff5f5;
+      border-left: 4px solid #E24A4A;
+    }
+    
+    img {
+      max-width: 100%;
+      height: auto;
+      display: block;
+      margin: 15px 0;
+    }
+    
+    .icon {
+      width: 24px;
+      height: 24px;
+      display: inline-block;
+      vertical-align: middle;
+    }
+  </style>
+</head>
+<body>
+  <header>
+    <h1>Bad Example: Alt Text for Images</h1>
+  </header>
+  
+  <main>
+    <section>
+      <h2>Inaccessible Image Alt Text</h2>
+      <p>This page demonstrates common mistakes in alt text implementation.</p>
+      
+      <h3>❌ What Makes This Bad:</h3>
+      <ul>
+        <li><strong>Missing Alt Attributes:</strong> Images without any alt attribute</li>
+        <li><strong>Useless Alt Text:</strong> "image", "picture", "photo", etc.</li>
+        <li><strong>Redundant Alt Text:</strong> Including "image of" or "picture of"</li>
+        <li><strong>File Names as Alt Text:</strong> Using the image file name</li>
+        <li><strong>Wrong Context:</strong> Alt text doesn't match the image's purpose</li>
+      </ul>
+    </section>
+    
+    <section class="example-section">
+      <h3>1. Missing Alt Attribute</h3>
+      <p>This is the worst offense - no alt attribute at all.</p>
+      
+      <!-- BAD: No alt attribute -->
+      <img src="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='400' height='300'%3E%3Crect fill='%23E24A4A' width='400' height='300'/%3E%3Ctext x='50%25' y='50%25' text-anchor='middle' fill='white' font-size='20' font-family='Arial'%3EImportant Info%3C/text%3E%3C/svg%3E">
+      
+      <p><strong>Problem:</strong> Screen readers will announce the file name or "image" with no context.</p>
+      <p><strong>Impact:</strong> Users have no idea what the image contains or why it's there.</p>
+    </section>
+    
+    <section class="example-section">
+      <h3>2. Useless Alt Text</h3>
+      <p>Generic alt text that provides no meaningful information.</p>
+      
+      <!-- BAD: Generic alt text -->
+      <img src="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='400' height='300'%3E%3Crect fill='%23E24A4A' width='400' height='300'/%3E%3Ctext x='50%25' y='50%25' text-anchor='middle' fill='white' font-size='20' font-family='Arial'%3EChart Data%3C/text%3E%3C/svg%3E"
+           alt="image">
+      <p><strong>Alt text:</strong> "image"</p>
+      
+      <img src="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='400' height='300'%3E%3Crect fill='%23E24A4A' width='400' height='300'/%3E%3Ctext x='50%25' y='50%25' text-anchor='middle' fill='white' font-size='20' font-family='Arial'%3EPhoto%3C/text%3E%3C/svg%3E"
+           alt="picture">
+      <p><strong>Alt text:</strong> "picture"</p>
+      
+      <img src="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='400' height='300'%3E%3Crect fill='%23E24A4A' width='400' height='300'/%3E%3Ctext x='50%25' y='50%25' text-anchor='middle' fill='white' font-size='20' font-family='Arial'%3EGraphic%3C/text%3E%3C/svg%3E"
+           alt="graphic">
+      <p><strong>Alt text:</strong> "graphic"</p>
+      
+      <p><strong>Problem:</strong> These tell users there's an image but provide zero information about its content.</p>
+    </section>
+    
+    <section class="example-section">
+      <h3>3. Redundant Alt Text</h3>
+      <p>Including unnecessary phrases in alt text.</p>
+      
+      <!-- BAD: Redundant phrases -->
+      <img src="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='400' height='300'%3E%3Crect fill='%23E24A4A' width='400' height='300'/%3E%3Ctext x='50%25' y='50%25' text-anchor='middle' fill='white' font-size='20' font-family='Arial'%3ETeam%3C/text%3E%3C/svg%3E"
+           alt="image of a team meeting">
+      <p><strong>Alt text:</strong> "image of a team meeting"</p>
+      
+      <img src="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='400' height='300'%3E%3Crect fill='%23E24A4A' width='400' height='300'/%3E%3Ctext x='50%25' y='50%25' text-anchor='middle' fill='white' font-size='20' font-family='Arial'%3EChart%3C/text%3E%3C/svg%3E"
+           alt="picture of a sales chart">
+      <p><strong>Alt text:</strong> "picture of a sales chart"</p>
+      
+      <img src="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='400' height='300'%3E%3Crect fill='%23E24A4A' width='400' height='300'/%3E%3Ctext x='50%25' y='50%25' text-anchor='middle' fill='white' font-size='20' font-family='Arial'%3EProduct%3C/text%3E%3C/svg%3E"
+           alt="photo showing our product">
+      <p><strong>Alt text:</strong> "photo showing our product"</p>
+      
+      <p><strong>Problem:</strong> Screen readers already announce "image" - saying "image of" is redundant and annoying.</p>
+    </section>
+    
+    <section class="example-section">
+      <h3>4. File Name as Alt Text</h3>
+      <p>Using the file name directly - a very common mistake.</p>
+      
+      <!-- BAD: File name as alt text -->
+      <img src="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='400' height='300'%3E%3Crect fill='%23E24A4A' width='400' height='300'/%3E%3Ctext x='50%25' y='50%25' text-anchor='middle' fill='white' font-size='16' font-family='Arial'%3EIMG_20240115%3C/text%3E%3C/svg%3E"
+           alt="IMG_20240115_143022.jpg">
+      <p><strong>Alt text:</strong> "IMG_20240115_143022.jpg"</p>
+      
+      <img src="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='400' height='300'%3E%3Crect fill='%23E24A4A' width='400' height='300'/%3E%3Ctext x='50%25' y='50%25' text-anchor='middle' fill='white' font-size='20' font-family='Arial'%3Eheader-bg%3C/text%3E%3C/svg%3E"
+           alt="header-bg-final-v2.png">
+      <p><strong>Alt text:</strong> "header-bg-final-v2.png"</p>
+      
+      <p><strong>Problem:</strong> File names are meaningless to users and provide no context about the image content.</p>
+    </section>
+    
+    <section class="example-section">
+      <h3>5. Wrong Alt Text for Functional Images</h3>
+      <p>Describing the image appearance instead of its function.</p>
+      
+      <!-- BAD: Describes appearance instead of function -->
+      <a href="#home">
+        <img src="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='100' height='100'%3E%3Crect fill='%23E24A4A' width='100' height='100'/%3E%3Ctext x='50%25' y='50%25' text-anchor='middle' fill='white' font-size='40' font-family='Arial'%3E🏠%3C/text%3E%3C/svg%3E"
+             alt="house icon" style="width: 100px;">
+      </a>
+      <p><strong>Alt text:</strong> "house icon"</p>
+      <p><strong>Problem:</strong> Should be "Go to homepage" or "Home" - describes function, not appearance.</p>
+      
+      <button style="background: none; border: none; padding: 0; cursor: pointer;">
+        <img src="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='80' height='80'%3E%3Crect fill='%23E24A4A' width='80' height='80'/%3E%3Ctext x='50%25' y='50%25' text-anchor='middle' fill='white' font-size='40' font-family='Arial'%3E🔍%3C/text%3E%3C/svg%3E"
+             alt="magnifying glass" style="width: 80px;">
+      </button>
+      <p><strong>Alt text:</strong> "magnifying glass"</p>
+      <p><strong>Problem:</strong> Should be "Search" - the action, not the icon description.</p>
+    </section>
+    
+    <section class="example-section">
+      <h3>6. Alt Text on Decorative Images</h3>
+      <p>Decorative images should have empty alt text, not descriptive text.</p>
+      
+      <!-- BAD: Descriptive alt on decorative image -->
+      <img src="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='400' height='50'%3E%3Crect fill='%23ddd' width='400' height='50'/%3E%3C/svg%3E"
+           alt="decorative border line">
+      <p><strong>Alt text:</strong> "decorative border line"</p>
+      <p><strong>Problem:</strong> If it's decorative, it should be alt="" so screen readers skip it.</p>
+      
+      <p>
+        <img src="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='24' height='24'%3E%3Ccircle fill='%232E7D32' cx='12' cy='12' r='12'/%3E%3Ctext x='50%25' y='50%25' text-anchor='middle' fill='white' font-size='16' font-family='Arial' dy='0.3em'%3E✓%3C/text%3E%3C/svg%3E"
+             alt="green checkmark icon" class="icon">
+        Success! Your changes have been saved.
+      </p>
+      <p><strong>Problem:</strong> Screen reader says "green checkmark icon Success! Your changes have been saved" - the icon description is redundant.</p>
+    </section>
+    
+    <section class="example-section">
+      <h3>7. Overly Verbose Alt Text</h3>
+      <p>Alt text that's way too long and includes unnecessary details.</p>
+      
+      <!-- BAD: Excessively long alt text -->
+      <img src="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='400' height='300'%3E%3Crect fill='%23E24A4A' width='400' height='300'/%3E%3Ctext x='50%25' y='30%25' text-anchor='middle' fill='white' font-size='14' font-family='Arial'%3ESome people%3C/text%3E%3Ctext x='50%25' y='50%25' text-anchor='middle' fill='white' font-size='14' font-family='Arial'%3Eat a table%3C/text%3E%3Ctext x='50%25' y='70%25' text-anchor='middle' fill='white' font-size='14' font-family='Arial'%3Ein an office%3C/text%3E%3C/svg%3E"
+           alt="This is a photo of approximately five or six people who appear to be in their twenties and thirties, sitting around a large brown wooden conference table in what looks like a modern office with white walls and large windows, and they are looking at a laptop computer and there are also some papers and coffee cups on the table and one person is wearing a blue shirt and another is wearing glasses">
+      
+      <p><strong>Alt text:</strong> <small>"This is a photo of approximately five or six people who appear to be in their twenties and thirties, sitting around a large brown wooden conference table..."</small></p>
+      <p><strong>Problem:</strong> Way too much detail! Should be concise: "Team meeting to review project status"</p>
+    </section>
+    
+    <section class="example-section">
+      <h3>8. Missing Alt Text on Complex Images</h3>
+      <p>Charts and diagrams need detailed descriptions, not just a generic alt text.</p>
+      
+      <!-- BAD: Complex image with minimal alt text -->
+      <img src="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='500' height='300'%3E%3Crect fill='white' width='500' height='300'/%3E%3Crect fill='%23E24A4A' x='50' y='150' width='80' height='100'/%3E%3Crect fill='%23E24A4A' x='150' y='100' width='80' height='150'/%3E%3Crect fill='%23E24A4A' x='250' y='50' width='80' height='200'/%3E%3Crect fill='%23E24A4A' x='350' y='80' width='80' height='170'/%3E%3Ctext x='250' y='20' text-anchor='middle' font-size='16' font-family='Arial'%3EQuarterly Sales%3C/text%3E%3C/svg%3E"
+           alt="chart">
+      
+      <p><strong>Alt text:</strong> "chart"</p>
+      <p><strong>Problem:</strong> No data provided! Should include: what kind of chart, what data, and key findings.</p>
+    </section>
+    
+    <section class="example-section">
+      <h3>9. Alt Text Not Matching Context</h3>
+      <p>Same image used in different contexts should have different alt text.</p>
+      
+      <p>Article about our CEO:</p>
+      <!-- BAD: Generic alt text when context matters -->
+      <img src="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='200' height='200'%3E%3Ccircle fill='%23E24A4A' cx='100' cy='100' r='90'/%3E%3Ctext x='50%25' y='50%25' text-anchor='middle' fill='white' font-size='60' font-family='Arial' dy='0.3em'%3EJS%3C/text%3E%3C/svg%3E"
+           alt="headshot" style="width: 150px;">
+      <p><strong>Alt text:</strong> "headshot"</p>
+      <p><strong>Problem:</strong> Should be "Jane Smith, CEO" with context about the person.</p>
+      
+      <p>Our team page:</p>
+      <img src="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='200' height='200'%3E%3Ccircle fill='%23E24A4A' cx='100' cy='100' r='90'/%3E%3Ctext x='50%25' y='50%25' text-anchor='middle' fill='white' font-size='60' font-family='Arial' dy='0.3em'%3EJS%3C/text%3E%3C/svg%3E"
+           alt="headshot" style="width: 150px;">
+      <p><strong>Alt text:</strong> "headshot" (same alt text in different context)</p>
+      <p><strong>Problem:</strong> Context changed but alt text didn't.</p>
+    </section>
+    
+    <section class="example-section">
+      <h3>10. Logo Without Proper Alt Text</h3>
+      <p>Company logos need the company name, not a description of the logo's appearance.</p>
+      
+      <!-- BAD: Describes logo appearance -->
+      <img src="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='200' height='80'%3E%3Crect fill='%23E24A4A' width='200' height='80'/%3E%3Ctext x='100' y='45' text-anchor='middle' fill='white' font-size='24' font-family='Arial' font-weight='bold'%3ECompany%3C/text%3E%3C/svg%3E"
+           alt="red rectangle with white text logo" style="width: 200px;">
+      <p><strong>Alt text:</strong> "red rectangle with white text logo"</p>
+      <p><strong>Problem:</strong> Should just be "Company Name" - visual appearance is irrelevant.</p>
+      
+      <!-- BAD: Empty alt on logo link -->
+      <a href="/">
+        <img src="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='200' height='80'%3E%3Crect fill='%23E24A4A' width='200' height='80'/%3E%3Ctext x='100' y='45' text-anchor='middle' fill='white' font-size='24' font-family='Arial' font-weight='bold'%3ELOGO%3C/text%3E%3C/svg%3E"
+             alt="" style="width: 200px;">
+      </a>
+      <p><strong>Alt text:</strong> "" (empty)</p>
+      <p><strong>Problem:</strong> Logo link has no accessible name! Should be "Company Name" or "Home".</p>
+    </section>
+    
+    <section class="example-section">
+      <h3>11. SVG Without Accessibility Features</h3>
+      <p>SVG images without proper accessibility markup.</p>
+      
+      <!-- BAD: SVG with no accessibility features -->
+      <svg width="100" height="100">
+        <circle cx="50" cy="50" r="40" fill="#E24A4A"/>
+      </svg>
+      
+      <p><strong>Problem:</strong> No title, description, or role. Screen readers may ignore it or announce confusing information.</p>
+    </section>
+  </main>
+  
+  <footer style="margin-top: 40px; padding-top: 20px; border-top: 1px solid #ddd;">
+    <p>&copy; 2024 Accessibility Test Cases</p>
+  </footer>
+</body>
+</html>

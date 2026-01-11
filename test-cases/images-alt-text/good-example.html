@@ -1,0 +1,226 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Good Example: Alt Text for Images</title>
+  <style>
+    body {
+      font-family: Arial, sans-serif;
+      max-width: 800px;
+      margin: 40px auto;
+      padding: 20px;
+      line-height: 1.6;
+    }
+    
+    .example-section {
+      margin: 30px 0;
+      padding: 20px;
+      background: #f9f9f9;
+      border-left: 4px solid #4A90E2;
+    }
+    
+    img {
+      max-width: 100%;
+      height: auto;
+      display: block;
+      margin: 15px 0;
+    }
+    
+    .icon {
+      width: 24px;
+      height: 24px;
+      display: inline-block;
+      vertical-align: middle;
+    }
+    
+    .decorative-border {
+      border: 2px solid #ddd;
+      padding: 10px;
+    }
+    
+    figure {
+      margin: 20px 0;
+    }
+    
+    figcaption {
+      font-style: italic;
+      color: #666;
+      margin-top: 10px;
+    }
+  </style>
+</head>
+<body>
+  <header>
+    <h1>Good Example: Alt Text for Images</h1>
+  </header>
+  
+  <main>
+    <section>
+      <h2>Accessible Image Alt Text</h2>
+      <p>This page demonstrates proper use of alt text for various types of images.</p>
+      
+      <h3>✅ What Makes This Good:</h3>
+      <ul>
+        <li><strong>Descriptive Alt Text:</strong> Conveys the purpose and content of images</li>
+        <li><strong>Context-Appropriate:</strong> Alt text matches the image's role on the page</li>
+        <li><strong>Concise but Complete:</strong> Provides necessary information without being verbose</li>
+        <li><strong>Decorative Images:</strong> Properly marked with empty alt attributes</li>
+        <li><strong>Complex Images:</strong> Supplemented with longer descriptions when needed</li>
+      </ul>
+    </section>
+    
+    <section class="example-section">
+      <h3>1. Informative Images</h3>
+      <p>Images that convey important information should have descriptive alt text.</p>
+      
+      <!-- Good: Descriptive alt text for a photo -->
+      <img src="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='400' height='300'%3E%3Crect fill='%234A90E2' width='400' height='300'/%3E%3Ctext x='50%25' y='50%25' text-anchor='middle' fill='white' font-size='20' font-family='Arial'%3ETeam Meeting%3C/text%3E%3C/svg%3E"
+           alt="Team of five people gathered around a conference table reviewing project documents and pointing at a large monitor displaying charts">
+      
+      <p><strong>Alt text:</strong> "Team of five people gathered around a conference table reviewing project documents and pointing at a large monitor displaying charts"</p>
+      <p><strong>Why it's good:</strong> Describes what's happening in the image, conveying both the scene and the activity.</p>
+    </section>
+    
+    <section class="example-section">
+      <h3>2. Decorative Images</h3>
+      <p>Images used purely for decoration should have empty alt attributes (alt="").</p>
+      
+      <!-- Good: Empty alt for decorative image -->
+      <img src="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='400' height='50'%3E%3Crect fill='%23ddd' width='400' height='50'/%3E%3Ctext x='50%25' y='50%25' text-anchor='middle' fill='%23666' font-size='16' font-family='Arial'%3EDecorative Border%3C/text%3E%3C/svg%3E"
+           alt="">
+      
+      <p><strong>Alt text:</strong> "" (empty)</p>
+      <p><strong>Why it's good:</strong> Screen readers skip decorative images, avoiding unnecessary noise. The image adds visual interest but conveys no information.</p>
+    </section>
+    
+    <section class="example-section">
+      <h3>3. Functional Images (Links and Buttons)</h3>
+      <p>Images that are clickable should describe the action, not the image itself.</p>
+      
+      <a href="#home">
+        <img src="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='100' height='100'%3E%3Crect fill='%232E7D32' width='100' height='100'/%3E%3Ctext x='50%25' y='50%25' text-anchor='middle' fill='white' font-size='40' font-family='Arial'%3E🏠%3C/text%3E%3C/svg%3E"
+             alt="Go to homepage" style="width: 100px;">
+      </a>
+      
+      <p><strong>Alt text:</strong> "Go to homepage"</p>
+      <p><strong>Why it's good:</strong> Describes the link's destination/action rather than "house icon" or "home icon".</p>
+      
+      <button style="background: none; border: none; padding: 0; cursor: pointer;">
+        <img src="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='80' height='80'%3E%3Crect fill='%234A90E2' width='80' height='80'/%3E%3Ctext x='50%25' y='50%25' text-anchor='middle' fill='white' font-size='40' font-family='Arial'%3E🔍%3C/text%3E%3C/svg%3E"
+             alt="Search" style="width: 80px;">
+      </button>
+      
+      <p><strong>Alt text:</strong> "Search"</p>
+      <p><strong>Why it's good:</strong> Describes the button's function, not "magnifying glass icon".</p>
+    </section>
+    
+    <section class="example-section">
+      <h3>4. Icons with Adjacent Text</h3>
+      <p>When icons appear next to text that describes them, use empty alt text.</p>
+      
+      <p>
+        <img src="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='24' height='24'%3E%3Ccircle fill='%232E7D32' cx='12' cy='12' r='12'/%3E%3Ctext x='50%25' y='50%25' text-anchor='middle' fill='white' font-size='16' font-family='Arial' dy='0.3em'%3E✓%3C/text%3E%3C/svg%3E"
+             alt="" class="icon">
+        Success! Your changes have been saved.
+      </p>
+      
+      <p><strong>Alt text:</strong> "" (empty)</p>
+      <p><strong>Why it's good:</strong> The adjacent text already conveys the meaning; having alt text would be redundant.</p>
+      
+      <p>
+        <img src="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='24' height='24'%3E%3Ccircle fill='%23E24A4A' cx='12' cy='12' r='12'/%3E%3Ctext x='50%25' y='50%25' text-anchor='middle' fill='white' font-size='16' font-family='Arial' dy='0.3em'%3E✗%3C/text%3E%3C/svg%3E"
+             alt="" class="icon">
+        Error! Please check your input.
+      </p>
+    </section>
+    
+    <section class="example-section">
+      <h3>5. Complex Images (Charts and Diagrams)</h3>
+      <p>Complex images need both alt text and a longer description.</p>
+      
+      <figure>
+        <img src="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='500' height='300'%3E%3Crect fill='white' width='500' height='300'/%3E%3Crect fill='%234A90E2' x='50' y='150' width='80' height='100'/%3E%3Crect fill='%234A90E2' x='150' y='100' width='80' height='150'/%3E%3Crect fill='%234A90E2' x='250' y='50' width='80' height='200'/%3E%3Crect fill='%234A90E2' x='350' y='80' width='80' height='170'/%3E%3Ctext x='250' y='20' text-anchor='middle' font-size='16' font-family='Arial'%3EQuarterly Sales%3C/text%3E%3C/svg%3E"
+             alt="Bar chart showing quarterly sales growth from Q1 to Q4 2024"
+             aria-describedby="sales-chart-description">
+        <figcaption id="sales-chart-description">
+          Detailed description: Bar chart displays sales data for 2024. Q1: $50,000, Q2: $75,000, Q3: $100,000, Q4: $85,000. 
+          Shows overall upward trend with slight dip in Q4.
+        </figcaption>
+      </figure>
+      
+      <p><strong>Alt text:</strong> "Bar chart showing quarterly sales growth from Q1 to Q4 2024"</p>
+      <p><strong>Long description:</strong> Provided in the figcaption element</p>
+      <p><strong>Why it's good:</strong> Alt text gives overview; long description provides specific data points.</p>
+    </section>
+    
+    <section class="example-section">
+      <h3>6. Images of Text</h3>
+      <p>When images contain text, the alt text should include that text.</p>
+      
+      <img src="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='400' height='150'%3E%3Crect fill='%231976D2' width='400' height='150'/%3E%3Ctext x='200' y='70' text-anchor='middle' fill='white' font-size='32' font-family='Arial' font-weight='bold'%3EWelcome!%3C/text%3E%3Ctext x='200' y='110' text-anchor='middle' fill='white' font-size='18' font-family='Arial'%3EJoin Us Today%3C/text%3E%3C/svg%3E"
+           alt="Welcome! Join Us Today">
+      
+      <p><strong>Alt text:</strong> "Welcome! Join Us Today"</p>
+      <p><strong>Why it's good:</strong> Includes all text visible in the image. Note: Images of text should be avoided when possible; use real text instead.</p>
+    </section>
+    
+    <section class="example-section">
+      <h3>7. Logo Images</h3>
+      <p>Company logos should have alt text with the company name.</p>
+      
+      <img src="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='200' height='80'%3E%3Crect fill='%23333' width='200' height='80'/%3E%3Ctext x='100' y='45' text-anchor='middle' fill='white' font-size='24' font-family='Arial' font-weight='bold'%3ECompany%3C/text%3E%3C/svg%3E"
+           alt="Company Name" style="width: 200px;">
+      
+      <p><strong>Alt text:</strong> "Company Name"</p>
+      <p><strong>Why it's good:</strong> Identifies the company. Don't use "Company Name logo" - the visual appearance isn't relevant.</p>
+    </section>
+    
+    <section class="example-section">
+      <h3>8. Image Maps</h3>
+      <p>Image maps need alt text on both the image and each clickable area.</p>
+      
+      <img src="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='400' height='200'%3E%3Crect fill='%23E3F2FD' width='400' height='200'/%3E%3Crect fill='%234A90E2' x='10' y='10' width='120' height='80'/%3E%3Ctext x='70' y='55' text-anchor='middle' fill='white' font-size='14'%3ESection 1%3C/text%3E%3Crect fill='%232E7D32' x='140' y='10' width='120' height='80'/%3E%3Ctext x='200' y='55' text-anchor='middle' fill='white' font-size='14'%3ESection 2%3C/text%3E%3Crect fill='%23F57C00' x='270' y='10' width='120' height='80'/%3E%3Ctext x='330' y='55' text-anchor='middle' fill='white' font-size='14'%3ESection 3%3C/text%3E%3C/svg%3E"
+           alt="Navigation menu"
+           usemap="#nav-map" style="width: 400px;">
+      
+      <map name="nav-map">
+        <area shape="rect" coords="10,10,130,90" href="#section1" alt="Go to Section 1">
+        <area shape="rect" coords="140,10,260,90" href="#section2" alt="Go to Section 2">
+        <area shape="rect" coords="270,10,390,90" href="#section3" alt="Go to Section 3">
+      </map>
+      
+      <p><strong>Why it's good:</strong> Each clickable area has descriptive alt text indicating its purpose.</p>
+    </section>
+    
+    <section class="example-section">
+      <h3>9. Background Images with Important Content</h3>
+      <p>Important content should never be in CSS background images. If you must use them, provide the information in text.</p>
+      
+      <div style="background: url('data:image/svg+xml,%3Csvg xmlns=%22http://www.w3.org/2000/svg%22 width=%22400%22 height=%22200%22%3E%3Crect fill=%22%234A90E2%22 width=%22400%22 height=%22200%22/%3E%3C/svg%3E') no-repeat; padding: 40px; color: white;">
+        <h4 style="color: white;">Important Announcement</h4>
+        <p style="color: white;">This text is visible to all users, including screen reader users, even though it appears over a background image.</p>
+      </div>
+      
+      <p><strong>Why it's good:</strong> The important content is in real text, not embedded in the background image.</p>
+    </section>
+    
+    <section class="example-section">
+      <h3>10. SVG Images</h3>
+      <p>SVG images should use title and desc elements, plus an appropriate role.</p>
+      
+      <svg width="100" height="100" role="img" aria-labelledby="svg-title svg-desc">
+        <title id="svg-title">Circle icon</title>
+        <desc id="svg-desc">A blue circle used to indicate the current step</desc>
+        <circle cx="50" cy="50" r="40" fill="#4A90E2"/>
+      </svg>
+      
+      <p><strong>Why it's good:</strong> Uses semantic SVG accessibility features with title and description.</p>
+    </section>
+  </main>
+  
+  <footer style="margin-top: 40px; padding-top: 20px; border-top: 1px solid #ddd;">
+    <p>&copy; 2024 Accessibility Test Cases</p>
+  </footer>
+</body>
+</html>

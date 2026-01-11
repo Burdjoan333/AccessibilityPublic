@@ -1,0 +1,254 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Bad Example: Keyboard Navigation</title>
+  <style>
+    body {
+      font-family: Arial, sans-serif;
+      max-width: 800px;
+      margin: 40px auto;
+      padding: 20px;
+      line-height: 1.6;
+    }
+    
+    /* NO FOCUS INDICATORS - BAD! */
+    *:focus {
+      outline: none;
+    }
+    
+    .fake-button {
+      background: #E24A4A;
+      color: white;
+      padding: 10px 20px;
+      display: inline-block;
+      margin: 5px;
+      cursor: pointer;
+    }
+    
+    .modal {
+      display: none;
+      position: fixed;
+      top: 50%;
+      left: 50%;
+      transform: translate(-50%, -50%);
+      background: white;
+      padding: 30px;
+      border: 2px solid #333;
+      z-index: 1000;
+    }
+    
+    .modal.active {
+      display: block;
+    }
+    
+    .overlay {
+      display: none;
+      position: fixed;
+      top: 0;
+      left: 0;
+      right: 0;
+      bottom: 0;
+      background: rgba(0, 0, 0, 0.5);
+      z-index: 999;
+    }
+    
+    .overlay.active {
+      display: block;
+    }
+    
+    .tab-button {
+      background: #ddd;
+      border: none;
+      padding: 10px 20px;
+      cursor: pointer;
+      margin-right: 5px;
+    }
+    
+    .tab-button.active {
+      background: #4A90E2;
+      color: white;
+    }
+    
+    .tab-content {
+      display: none;
+      padding: 20px;
+      border: 1px solid #ddd;
+    }
+    
+    .tab-content.active {
+      display: block;
+    }
+  </style>
+</head>
+<body>
+  <!-- NO SKIP LINK - BAD! -->
+  
+  <header>
+    <h1>Bad Example: Keyboard Navigation</h1>
+  </header>
+  
+  <nav>
+    <!-- Divs instead of links - BAD! -->
+    <div class="fake-button" onclick="location.href='#home'">Home</div>
+    <div class="fake-button" onclick="location.href='#about'">About</div>
+    <div class="fake-button" onclick="location.href='#services'">Services</div>
+    <div class="fake-button" onclick="location.href='#contact'">Contact</div>
+  </nav>
+  
+  <main>
+    <section>
+      <h2>Inaccessible Keyboard Navigation</h2>
+      <p>This page demonstrates common keyboard accessibility problems.</p>
+      
+      <h3>❌ What Makes This Bad:</h3>
+      <ul>
+        <li><strong>No Skip Link:</strong> Keyboard users must tab through all navigation</li>
+        <li><strong>No Focus Indicators:</strong> Cannot see which element has focus</li>
+        <li><strong>Non-semantic Elements:</strong> Using divs instead of buttons/links</li>
+        <li><strong>Missing Keyboard Handlers:</strong> Only mouse events implemented</li>
+        <li><strong>Improper Tab Order:</strong> Using positive tabindex values</li>
+      </ul>
+    </section>
+    
+    <section>
+      <h3>Div "Buttons" (Not Keyboard Accessible)</h3>
+      <p>These look like buttons but are divs with only onclick handlers.</p>
+      <!-- Using divs instead of buttons - NOT keyboard accessible -->
+      <div class="fake-button" onclick="alert('This only works with mouse!')">Fake Button 1</div>
+      <div class="fake-button" onclick="alert('This only works with mouse!')">Fake Button 2</div>
+      <div class="fake-button" onclick="alert('This only works with mouse!')">Fake Button 3</div>
+    </section>
+    
+    <section>
+      <h3>Improper Tab Order</h3>
+      <p>These buttons have the wrong tab order due to improper tabindex usage.</p>
+      <!-- Using positive tabindex - AVOID THIS -->
+      <button tabindex="3">I'm First Visually</button>
+      <button tabindex="1">But I Get Focus Third</button>
+      <button tabindex="2">I Get Focus Second</button>
+    </section>
+    
+    <section>
+      <h3>Modal Without Focus Management</h3>
+      <p>This modal doesn't trap focus and can't be closed with keyboard.</p>
+      <button id="open-modal">Open Modal</button>
+      
+      <div class="overlay" id="overlay"></div>
+      <div class="modal" id="modal">
+        <h2>Inaccessible Modal</h2>
+        <p>Focus is not trapped. You can tab to elements behind the modal!</p>
+        <!-- No keyboard handler for closing -->
+        <div class="fake-button" onclick="closeModal()">Close (Mouse Only)</div>
+      </div>
+    </section>
+    
+    <section>
+      <h3>Tab Widget Without Keyboard Support</h3>
+      <p>These tabs only work with mouse clicks.</p>
+      
+      <div>
+        <!-- Divs instead of proper ARIA tab pattern -->
+        <div class="tab-button active" onclick="showTab(0)">Tab 1</div>
+        <div class="tab-button" onclick="showTab(1)">Tab 2</div>
+        <div class="tab-button" onclick="showTab(2)">Tab 3</div>
+      </div>
+      
+      <div class="tab-content active" id="content-0">
+        <p>Tab 1 content - no arrow key support</p>
+      </div>
+      <div class="tab-content" id="content-1">
+        <p>Tab 2 content - no arrow key support</p>
+      </div>
+      <div class="tab-content" id="content-2">
+        <p>Tab 3 content - no arrow key support</p>
+      </div>
+    </section>
+    
+    <section>
+      <h3>Form Elements With Issues</h3>
+      <form>
+        <!-- Inputs with improper tabindex -->
+        <div style="margin-bottom: 15px;">
+          <label for="field3">Third Field (but tabbed to first)</label><br>
+          <input type="text" id="field3" tabindex="1">
+        </div>
+        
+        <div style="margin-bottom: 15px;">
+          <label for="field1">First Field (but tabbed to last)</label><br>
+          <input type="text" id="field1" tabindex="3">
+        </div>
+        
+        <div style="margin-bottom: 15px;">
+          <label for="field2">Second Field (but tabbed to second)</label><br>
+          <input type="text" id="field2" tabindex="2">
+        </div>
+        
+        <!-- Div styled as submit button - BAD! -->
+        <div class="fake-button" onclick="alert('Form submitted!')">Submit (Fake)</div>
+      </form>
+    </section>
+    
+    <section>
+      <h3>Keyboard Trap</h3>
+      <p>The input below traps keyboard focus (you can't tab out!):</p>
+      <input type="text" id="trap" placeholder="You're trapped!" onkeydown="return false;">
+      <p>Text after the trap that you can't reach with keyboard.</p>
+    </section>
+    
+    <section>
+      <h3>Elements With Negative Tabindex</h3>
+      <p>These important buttons can't be reached with keyboard:</p>
+      <!-- Negative tabindex makes them unreachable by keyboard -->
+      <button tabindex="-1">Important Action 1</button>
+      <button tabindex="-1">Important Action 2</button>
+    </section>
+  </main>
+  
+  <footer style="margin-top: 40px; padding-top: 20px; border-top: 1px solid #ddd;">
+    <p>&copy; 2024 Accessibility Test Cases</p>
+  </footer>
+  
+  <script>
+    // Modal without proper keyboard support
+    const openModalBtn = document.getElementById('open-modal');
+    const modal = document.getElementById('modal');
+    const overlay = document.getElementById('overlay');
+    
+    openModalBtn.addEventListener('click', () => {
+      modal.classList.add('active');
+      overlay.classList.add('active');
+      // NO focus management - BAD!
+    });
+    
+    function closeModal() {
+      modal.classList.remove('active');
+      overlay.classList.remove('active');
+      // NO focus restoration - BAD!
+    }
+    
+    // NO keyboard handlers for modal
+    // NO escape key handler
+    // NO focus trap
+    
+    // Tab widget without keyboard support
+    function showTab(index) {
+      const buttons = document.querySelectorAll('.tab-button');
+      const contents = document.querySelectorAll('.tab-content');
+      
+      buttons.forEach((btn, i) => {
+        if (i === index) {
+          btn.classList.add('active');
+          contents[i].classList.add('active');
+        } else {
+          btn.classList.remove('active');
+          contents[i].classList.remove('active');
+        }
+      });
+      
+      // NO keyboard navigation support - BAD!
+    }
+  </script>
+</body>
+</html>
