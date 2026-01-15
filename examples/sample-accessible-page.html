@@ -1,0 +1,304 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Sample Accessible Web Page</title>
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            line-height: 1.6;
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 20px;
+        }
+        header {
+            background: #2c3e50;
+            color: white;
+            padding: 20px;
+            margin-bottom: 20px;
+        }
+        nav ul {
+            list-style: none;
+            padding: 0;
+        }
+        nav ul li {
+            display: inline;
+            margin-right: 20px;
+        }
+        nav ul li a {
+            color: white;
+            text-decoration: none;
+        }
+        main {
+            background: white;
+            padding: 20px;
+        }
+        .skip-link {
+            position: absolute;
+            top: -40px;
+            left: 0;
+            background: #000;
+            color: white;
+            padding: 8px;
+            text-decoration: none;
+            z-index: 100;
+        }
+        .skip-link:focus {
+            top: 0;
+        }
+        table {
+            width: 100%;
+            border-collapse: collapse;
+            margin: 20px 0;
+        }
+        th, td {
+            border: 1px solid #ddd;
+            padding: 12px;
+            text-align: left;
+        }
+        th {
+            background: #3498db;
+            color: white;
+        }
+        .alert {
+            background: #f8d7da;
+            border: 1px solid #f5c6cb;
+            color: #721c24;
+            padding: 15px;
+            margin: 15px 0;
+            border-radius: 4px;
+        }
+        footer {
+            background: #34495e;
+            color: white;
+            padding: 20px;
+            margin-top: 20px;
+            text-align: center;
+        }
+    </style>
+</head>
+<body>
+    <!-- Skip Navigation Link -->
+    <a href="#main-content" class="skip-link">Skip to main content</a>
+
+    <!-- Header with Navigation -->
+    <header role="banner">
+        <h1>Accessibility Testing Framework</h1>
+        <nav aria-label="Main navigation">
+            <ul>
+                <li><a href="#home">Home</a></li>
+                <li><a href="#features">Features</a></li>
+                <li><a href="#documentation">Documentation</a></li>
+                <li><a href="#contact">Contact</a></li>
+            </ul>
+        </nav>
+    </header>
+
+    <!-- Main Content -->
+    <main id="main-content" role="main">
+        <article>
+            <h1>Welcome to Our Accessible Website</h1>
+            
+            <section aria-labelledby="intro-heading">
+                <h2 id="intro-heading">Introduction</h2>
+                <p>
+                    This is a sample page demonstrating proper web accessibility practices. 
+                    It includes semantic HTML, proper ARIA attributes, and screen reader-friendly structure.
+                </p>
+                <img src="images/accessibility-icon.png" 
+                     alt="Universal accessibility icon showing a person in a wheelchair" 
+                     width="200" 
+                     height="200">
+            </section>
+
+            <section aria-labelledby="features-heading">
+                <h2 id="features-heading">Key Features</h2>
+                <ul>
+                    <li>Semantic HTML5 elements</li>
+                    <li>ARIA landmarks and labels</li>
+                    <li>Keyboard navigation support</li>
+                    <li>Screen reader compatibility</li>
+                    <li>Proper heading hierarchy</li>
+                </ul>
+            </section>
+
+            <section aria-labelledby="form-heading">
+                <h2 id="form-heading">Contact Form</h2>
+                <form action="/submit" method="post" aria-labelledby="form-heading">
+                    <div>
+                        <label for="name">Full Name:</label>
+                        <input type="text" 
+                               id="name" 
+                               name="name" 
+                               required 
+                               aria-required="true"
+                               aria-describedby="name-help">
+                        <span id="name-help">Please enter your first and last name</span>
+                    </div>
+
+                    <div>
+                        <label for="email">Email Address:</label>
+                        <input type="email" 
+                               id="email" 
+                               name="email" 
+                               required 
+                               aria-required="true"
+                               aria-describedby="email-help">
+                        <span id="email-help">We'll never share your email with anyone else</span>
+                    </div>
+
+                    <div>
+                        <label for="subject">Subject:</label>
+                        <select id="subject" name="subject" aria-describedby="subject-help">
+                            <option value="">Choose a subject</option>
+                            <option value="general">General Inquiry</option>
+                            <option value="support">Technical Support</option>
+                            <option value="feedback">Feedback</option>
+                        </select>
+                        <span id="subject-help">Select the topic of your message</span>
+                    </div>
+
+                    <div>
+                        <label for="message">Message:</label>
+                        <textarea id="message" 
+                                  name="message" 
+                                  rows="5" 
+                                  required 
+                                  aria-required="true"
+                                  aria-describedby="message-help"></textarea>
+                        <span id="message-help">Please provide detailed information</span>
+                    </div>
+
+                    <div>
+                        <input type="checkbox" 
+                               id="newsletter" 
+                               name="newsletter">
+                        <label for="newsletter">Subscribe to our newsletter</label>
+                    </div>
+
+                    <button type="submit">Send Message</button>
+                    <button type="reset">Clear Form</button>
+                </form>
+            </section>
+
+            <section aria-labelledby="data-heading">
+                <h2 id="data-heading">Sample Data Table</h2>
+                <table>
+                    <caption>Monthly Website Statistics for 2024</caption>
+                    <thead>
+                        <tr>
+                            <th scope="col">Month</th>
+                            <th scope="col">Visitors</th>
+                            <th scope="col">Page Views</th>
+                            <th scope="col">Bounce Rate</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        <tr>
+                            <th scope="row">January</th>
+                            <td>15,432</td>
+                            <td>45,678</td>
+                            <td>42%</td>
+                        </tr>
+                        <tr>
+                            <th scope="row">February</th>
+                            <td>18,901</td>
+                            <td>52,340</td>
+                            <td>38%</td>
+                        </tr>
+                        <tr>
+                            <th scope="row">March</th>
+                            <td>22,145</td>
+                            <td>61,203</td>
+                            <td>35%</td>
+                        </tr>
+                    </tbody>
+                </table>
+            </section>
+
+            <section>
+                <h2>Important Announcements</h2>
+                <div role="alert" 
+                     aria-live="assertive" 
+                     aria-atomic="true" 
+                     class="alert">
+                    <strong>Notice:</strong> Scheduled maintenance will occur tonight from 10 PM to 2 AM EST. 
+                    Some features may be temporarily unavailable.
+                </div>
+            </section>
+
+            <section aria-labelledby="links-heading">
+                <h2 id="links-heading">Useful Links</h2>
+                <nav aria-label="Related resources">
+                    <ul>
+                        <li><a href="https://www.w3.org/WAI/WCAG21/quickref/" 
+                               target="_blank" 
+                               rel="noopener noreferrer">
+                               WCAG 2.1 Guidelines 
+                               <span class="visually-hidden">(opens in new window)</span>
+                        </a></li>
+                        <li><a href="https://www.w3.org/WAI/ARIA/apg/" 
+                               target="_blank" 
+                               rel="noopener noreferrer">
+                               ARIA Authoring Practices 
+                               <span class="visually-hidden">(opens in new window)</span>
+                        </a></li>
+                        <li><a href="https://webaim.org/" 
+                               target="_blank" 
+                               rel="noopener noreferrer">
+                               WebAIM Resources 
+                               <span class="visually-hidden">(opens in new window)</span>
+                        </a></li>
+                    </ul>
+                </nav>
+            </section>
+        </article>
+
+        <aside role="complementary" aria-labelledby="sidebar-heading">
+            <h2 id="sidebar-heading">Additional Information</h2>
+            <section>
+                <h3>Quick Tips</h3>
+                <ul>
+                    <li>Always provide alternative text for images</li>
+                    <li>Use semantic HTML elements</li>
+                    <li>Ensure proper color contrast</li>
+                    <li>Make all functionality keyboard accessible</li>
+                    <li>Use ARIA attributes appropriately</li>
+                </ul>
+            </section>
+        </aside>
+    </main>
+
+    <!-- Footer -->
+    <footer role="contentinfo">
+        <p>&copy; 2024 Accessibility Testing Framework. All rights reserved.</p>
+        <p>
+            <a href="#privacy" style="color: white;">Privacy Policy</a> | 
+            <a href="#terms" style="color: white;">Terms of Service</a> | 
+            <a href="#accessibility" style="color: white;">Accessibility Statement</a>
+        </p>
+    </footer>
+
+    <script>
+        // Example of accessible dynamic content
+        function showNotification(message) {
+            const notification = document.createElement('div');
+            notification.setAttribute('role', 'status');
+            notification.setAttribute('aria-live', 'polite');
+            notification.textContent = message;
+            document.body.appendChild(notification);
+            
+            setTimeout(() => {
+                notification.remove();
+            }, 5000);
+        }
+
+        // Example: Form validation feedback
+        document.querySelector('form')?.addEventListener('submit', function(e) {
+            e.preventDefault();
+            showNotification('Form submitted successfully!');
+        });
+    </script>
+</body>
+</html>

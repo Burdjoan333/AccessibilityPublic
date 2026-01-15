@@ -1,0 +1,35 @@
+{
+  "name": "accessibility-testing-framework",
+  "version": "1.0.0",
+  "description": "A comprehensive framework for testing web accessibility compliance with JAWS and screen reader support",
+  "main": "src/index.js",
+  "bin": {
+    "a11y-test": "./bin/cli.js"
+  },
+  "scripts": {
+    "test": "node src/examples/run-tests.js",
+    "test:demo": "node src/examples/demo-test.js",
+    "report": "node src/cli/generate-report.js",
+    "validate": "node src/validators/validate-config.js"
+  },
+  "keywords": [
+    "accessibility",
+    "a11y",
+    "JAWS",
+    "screen-reader",
+    "testing",
+    "wcag",
+    "compliance"
+  ],
+  "author": "Burdjoan333",
+  "license": "MIT",
+  "dependencies": {
+    "axe-core": "^4.8.0",
+    "chalk": "^4.1.2",
+    "commander": "^11.1.0"
+  },
+  "devDependencies": {},
+  "engines": {
+    "node": ">=14.0.0"
+  }
+}

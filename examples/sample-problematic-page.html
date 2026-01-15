@@ -1,0 +1,170 @@
+<!DOCTYPE html>
+<html>
+<!-- Missing lang attribute -->
+<head>
+    <meta charset="UTF-8">
+    <title>Sample Page with Accessibility Issues</title>
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            padding: 20px;
+        }
+        .button {
+            background: #ccc;
+            padding: 10px;
+            cursor: pointer;
+        }
+        .low-contrast {
+            color: #ddd;
+            background: #eee;
+        }
+    </style>
+</head>
+<body>
+    <!-- Missing skip link -->
+    
+    <!-- No header or nav landmarks -->
+    <div>
+        <h2>Welcome to Our Site</h2>
+        <!-- Skipped from H2 to H4, no H1 -->
+        <h4>About Our Products</h4>
+        
+        <!-- Image without alt text -->
+        <img src="logo.png">
+        
+        <!-- Another image with empty alt (decorative but no role) -->
+        <img src="banner.jpg" alt="">
+        
+        <!-- Non-semantic clickable div -->
+        <div class="button" onclick="doSomething()">
+            Click Me
+        </div>
+        
+        <!-- Link without href -->
+        <a>More Information</a>
+        
+        <!-- Link with non-descriptive text -->
+        <a href="/page">Click here</a>
+        
+        <!-- Form without labels -->
+        <form>
+            <input type="text" name="username" placeholder="Username">
+            <input type="password" name="password" placeholder="Password">
+            <input type="email" name="email">
+            
+            <!-- Button without type -->
+            <button>Submit</button>
+        </form>
+        
+        <!-- Table without headers or caption -->
+        <table>
+            <tr>
+                <td>Product</td>
+                <td>Price</td>
+            </tr>
+            <tr>
+                <td>Widget A</td>
+                <td>$19.99</td>
+            </tr>
+            <tr>
+                <td>Widget B</td>
+                <td>$29.99</td>
+            </tr>
+        </table>
+        
+        <!-- Low contrast text -->
+        <div class="low-contrast">
+            This text has poor color contrast and may be hard to read.
+        </div>
+        
+        <!-- Improper list structure -->
+        <li>Item 1</li>
+        <li>Item 2</li>
+        <li>Item 3</li>
+        
+        <!-- Div used as button without proper ARIA -->
+        <div onclick="openModal()">
+            Open Dialog
+        </div>
+        
+        <!-- Dynamic content without aria-live -->
+        <div id="notifications">
+            <!-- Notifications appear here dynamically -->
+        </div>
+        
+        <!-- Focusable element inside aria-hidden -->
+        <div aria-hidden="true">
+            <button>This button shouldn't be here</button>
+        </div>
+        
+        <!-- Custom widget without ARIA -->
+        <div class="custom-dropdown">
+            <div class="dropdown-toggle">Select Option</div>
+            <div class="dropdown-menu">
+                <div class="dropdown-item">Option 1</div>
+                <div class="dropdown-item">Option 2</div>
+                <div class="dropdown-item">Option 3</div>
+            </div>
+        </div>
+        
+        <!-- iframe without title -->
+        <iframe src="content.html"></iframe>
+        
+        <!-- Multiple H1 headings -->
+        <h1>First Heading</h1>
+        <h1>Second Heading</h1>
+        
+        <!-- Form fields without proper associations -->
+        <form>
+            Username:
+            <input type="text">
+            
+            Email:
+            <input type="email">
+            
+            <!-- Radio buttons without fieldset/legend -->
+            <input type="radio" name="option" value="1"> Option 1
+            <input type="radio" name="option" value="2"> Option 2
+            
+            <!-- Checkbox without label -->
+            <input type="checkbox" name="agree"> I agree to terms
+        </form>
+        
+        <!-- Anchor used as button -->
+        <a href="#" onclick="submitForm(); return false;">Submit Form</a>
+        
+        <!-- Text alternative issues -->
+        <img src="chart.png" alt="chart">
+        <!-- Alt text too generic -->
+        
+        <img src="photo.jpg" alt="Click here to see more">
+        <!-- Alt text contains instructions -->
+    </div>
+    
+    <!-- No footer or contentinfo landmark -->
+    <div>
+        Copyright 2024
+    </div>
+    
+    <script>
+        function doSomething() {
+            alert('Button clicked');
+        }
+        
+        function openModal() {
+            // No focus management
+            document.body.innerHTML += '<div class="modal">Modal Content</div>';
+        }
+        
+        function submitForm() {
+            // Form submission
+        }
+        
+        // Dynamic content without announcement
+        setInterval(function() {
+            document.getElementById('notifications').innerHTML = 
+                'New notification at ' + new Date().toLocaleTimeString();
+        }, 10000);
+    </script>
+</body>
+</html>
