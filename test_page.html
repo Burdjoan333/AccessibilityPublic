@@ -1,0 +1,94 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Sample Page for Accessibility Testing</title>
+    <style>
+        .low-contrast {
+            color: #999999;
+            background-color: #CCCCCC;
+        }
+        .good-contrast {
+            color: #000000;
+            background-color: #FFFFFF;
+        }
+    </style>
+</head>
+<body>
+    <header>
+        <h1>Welcome to Our Website</h1>
+        <nav>
+            <ul>
+                <li><a href="#home">Home</a></li>
+                <li><a href="#about">About</a></li>
+                <li><a href="#contact">Contact</a></li>
+            </ul>
+        </nav>
+    </header>
+    
+    <main>
+        <section>
+            <h2>About Us</h2>
+            <p class="good-contrast">This is a sample page designed to test accessibility features.</p>
+            
+            <!-- Image without alt text (accessibility issue) -->
+            <img src="logo.png">
+            
+            <!-- Image with good alt text -->
+            <img src="team.jpg" alt="Our diverse team working together in the office">
+            
+            <!-- Image with empty alt (decorative) -->
+            <img src="decoration.png" alt="">
+            
+            <h3>Our Services</h3>
+            <p class="low-contrast">This text has poor contrast ratio.</p>
+            
+            <!-- Skipped heading level (h3 to h5) -->
+            <h5>Details</h5>
+            <p>Some more content here.</p>
+        </section>
+        
+        <section>
+            <h2>Contact Form</h2>
+            
+            <!-- Form with missing labels -->
+            <form>
+                <input type="text" name="name" placeholder="Your Name">
+                
+                <label for="email">Email:</label>
+                <input type="email" id="email" name="email">
+                
+                <input type="text" name="message" placeholder="Message">
+                
+                <button type="submit">Submit</button>
+            </form>
+        </section>
+        
+        <section>
+            <h2>Interactive Elements</h2>
+            
+            <!-- Non-semantic clickable element -->
+            <div onclick="doSomething()">Click me</div>
+            
+            <!-- Proper button -->
+            <button onclick="doSomething()">Proper Button</button>
+            
+            <!-- SVG without title -->
+            <svg width="100" height="100">
+                <circle cx="50" cy="50" r="40" fill="blue" />
+            </svg>
+            
+            <!-- SVG with title (accessible) -->
+            <svg width="100" height="100" aria-labelledby="chart-title">
+                <title id="chart-title">Sales Chart</title>
+                <rect x="10" y="10" width="80" height="80" fill="green" />
+            </svg>
+        </section>
+    </main>
+    
+    <footer>
+        <p>&copy; 2024 Sample Website</p>
+    </footer>
+</body>
+</html>
