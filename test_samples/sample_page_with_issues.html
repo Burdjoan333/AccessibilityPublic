@@ -1,0 +1,54 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Sample Page with Accessibility Issues</title>
+    <style>
+        body { font-family: Arial, sans-serif; margin: 20px; }
+        .low-contrast { color: #ccc; background-color: #fff; }
+        .clickable { cursor: pointer; padding: 10px; background: #eee; margin: 10px 0; }
+    </style>
+</head>
+<body>
+    <h1>Welcome to Our Sample Page</h1>
+    
+    <!-- Missing alt text issue -->
+    <img src="logo.png" width="200">
+    
+    <h3>Section Without H2</h3>
+    
+    <p>This is a paragraph with normal text.</p>
+    
+    <!-- Low contrast text -->
+    <p class="low-contrast">This text might have contrast issues.</p>
+    
+    <!-- Form without labels -->
+    <form>
+        <input type="text" name="username" placeholder="Enter username">
+        <input type="email" name="email" placeholder="Enter email">
+        <button type="submit">Submit</button>
+    </form>
+    
+    <!-- Button without text -->
+    <button></button>
+    
+    <!-- Clickable div without keyboard access -->
+    <div class="clickable" onclick="alert('clicked')">
+        Click me (but I'm not keyboard accessible!)
+    </div>
+    
+    <!-- Images without alt text -->
+    <img src="product1.jpg">
+    <img src="product2.jpg">
+    
+    <h4>Another heading skip</h4>
+    
+    <p>More content here.</p>
+    
+    <!-- Input without label -->
+    <input type="checkbox" name="agree">
+    <span>I agree to terms</span>
+    
+</body>
+</html>

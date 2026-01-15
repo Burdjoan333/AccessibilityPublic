@@ -1,0 +1,653 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Web Accessibility Checker</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, 'Helvetica Neue', Arial, sans-serif;
+            line-height: 1.6;
+            color: #333;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            min-height: 100vh;
+            padding: 20px;
+        }
+
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+            background: white;
+            border-radius: 12px;
+            box-shadow: 0 10px 40px rgba(0, 0, 0, 0.2);
+            overflow: hidden;
+        }
+
+        header {
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            color: white;
+            padding: 30px;
+            text-align: center;
+        }
+
+        header h1 {
+            font-size: 2.5em;
+            margin-bottom: 10px;
+        }
+
+        header p {
+            font-size: 1.1em;
+            opacity: 0.9;
+        }
+
+        .content {
+            padding: 40px;
+        }
+
+        .test-section {
+            margin-bottom: 40px;
+        }
+
+        .test-section h2 {
+            color: #667eea;
+            margin-bottom: 20px;
+            font-size: 1.8em;
+        }
+
+        .input-group {
+            display: flex;
+            gap: 10px;
+            margin-bottom: 20px;
+        }
+
+        input[type="text"] {
+            flex: 1;
+            padding: 15px;
+            border: 2px solid #e0e0e0;
+            border-radius: 8px;
+            font-size: 1em;
+            transition: border-color 0.3s;
+        }
+
+        input[type="text"]:focus {
+            outline: none;
+            border-color: #667eea;
+        }
+
+        button {
+            padding: 15px 30px;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            color: white;
+            border: none;
+            border-radius: 8px;
+            font-size: 1em;
+            font-weight: 600;
+            cursor: pointer;
+            transition: transform 0.2s, box-shadow 0.2s;
+        }
+
+        button:hover:not(:disabled) {
+            transform: translateY(-2px);
+            box-shadow: 0 5px 20px rgba(102, 126, 234, 0.4);
+        }
+
+        button:disabled {
+            opacity: 0.6;
+            cursor: not-allowed;
+        }
+
+        .loading {
+            display: none;
+            text-align: center;
+            padding: 20px;
+            color: #667eea;
+            font-size: 1.1em;
+        }
+
+        .loading.active {
+            display: block;
+        }
+
+        .spinner {
+            border: 3px solid #f3f3f3;
+            border-top: 3px solid #667eea;
+            border-radius: 50%;
+            width: 40px;
+            height: 40px;
+            animation: spin 1s linear infinite;
+            margin: 0 auto 10px;
+        }
+
+        @keyframes spin {
+            0% { transform: rotate(0deg); }
+            100% { transform: rotate(360deg); }
+        }
+
+        .error-message {
+            background: #fee;
+            color: #c33;
+            padding: 15px;
+            border-radius: 8px;
+            margin-bottom: 20px;
+            border-left: 4px solid #c33;
+            display: none;
+        }
+
+        .error-message.active {
+            display: block;
+        }
+
+        .results {
+            display: none;
+        }
+
+        .results.active {
+            display: block;
+        }
+
+        .summary {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+            gap: 20px;
+            margin-bottom: 30px;
+        }
+
+        .summary-card {
+            background: linear-gradient(135deg, #f5f7fa 0%, #c3cfe2 100%);
+            padding: 20px;
+            border-radius: 8px;
+            text-align: center;
+        }
+
+        .summary-card h3 {
+            font-size: 2em;
+            color: #333;
+            margin-bottom: 5px;
+        }
+
+        .summary-card p {
+            color: #666;
+            text-transform: uppercase;
+            font-size: 0.9em;
+            font-weight: 600;
+        }
+
+        .summary-card.high {
+            background: linear-gradient(135deg, #fc5c7d 0%, #6a82fb 100%);
+            color: white;
+        }
+
+        .summary-card.high h3,
+        .summary-card.high p {
+            color: white;
+        }
+
+        .summary-card.medium {
+            background: linear-gradient(135deg, #f6d365 0%, #fda085 100%);
+            color: white;
+        }
+
+        .summary-card.medium h3,
+        .summary-card.medium p {
+            color: white;
+        }
+
+        .summary-card.low {
+            background: linear-gradient(135deg, #a8edea 0%, #fed6e3 100%);
+        }
+
+        .categories {
+            margin-bottom: 30px;
+        }
+
+        .categories h3 {
+            color: #667eea;
+            margin-bottom: 15px;
+            font-size: 1.4em;
+        }
+
+        .category-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(150px, 1fr));
+            gap: 10px;
+        }
+
+        .category-badge {
+            background: #f5f7fa;
+            padding: 10px 15px;
+            border-radius: 6px;
+            text-align: center;
+            border-left: 4px solid #667eea;
+        }
+
+        .category-badge strong {
+            display: block;
+            font-size: 1.2em;
+            color: #667eea;
+        }
+
+        .issues {
+            margin-top: 30px;
+        }
+
+        .issues h3 {
+            color: #667eea;
+            margin-bottom: 20px;
+            font-size: 1.4em;
+        }
+
+        .issue-card {
+            background: #f9f9f9;
+            border: 1px solid #e0e0e0;
+            border-radius: 8px;
+            padding: 20px;
+            margin-bottom: 15px;
+            border-left: 4px solid #999;
+        }
+
+        .issue-card.high {
+            border-left-color: #e74c3c;
+            background: #fef5f5;
+        }
+
+        .issue-card.medium {
+            border-left-color: #f39c12;
+            background: #fef9f5;
+        }
+
+        .issue-card.low {
+            border-left-color: #3498db;
+            background: #f5f9fe;
+        }
+
+        .issue-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 10px;
+        }
+
+        .issue-title {
+            font-size: 1.1em;
+            font-weight: 600;
+            color: #333;
+        }
+
+        .severity-badge {
+            padding: 5px 12px;
+            border-radius: 20px;
+            font-size: 0.85em;
+            font-weight: 600;
+            text-transform: uppercase;
+        }
+
+        .severity-badge.high {
+            background: #e74c3c;
+            color: white;
+        }
+
+        .severity-badge.medium {
+            background: #f39c12;
+            color: white;
+        }
+
+        .severity-badge.low {
+            background: #3498db;
+            color: white;
+        }
+
+        .issue-details {
+            margin: 10px 0;
+        }
+
+        .issue-details dt {
+            font-weight: 600;
+            color: #666;
+            margin-top: 10px;
+        }
+
+        .issue-details dd {
+            margin-left: 0;
+            color: #333;
+            margin-top: 5px;
+        }
+
+        .wcag-reference {
+            background: #e8f4f8;
+            padding: 8px 12px;
+            border-radius: 4px;
+            font-size: 0.9em;
+            color: #2c3e50;
+            margin-top: 10px;
+        }
+
+        .export-section {
+            margin-top: 30px;
+            padding-top: 20px;
+            border-top: 2px solid #e0e0e0;
+            text-align: center;
+        }
+
+        .info-section {
+            background: #f5f7fa;
+            padding: 30px;
+            border-radius: 8px;
+            margin-bottom: 30px;
+        }
+
+        .info-section h3 {
+            color: #667eea;
+            margin-bottom: 15px;
+        }
+
+        .info-section ul {
+            margin-left: 20px;
+        }
+
+        .info-section li {
+            margin-bottom: 8px;
+        }
+
+        footer {
+            background: #2c3e50;
+            color: white;
+            text-align: center;
+            padding: 20px;
+        }
+
+        footer a {
+            color: #667eea;
+            text-decoration: none;
+        }
+
+        footer a:hover {
+            text-decoration: underline;
+        }
+
+        @media (max-width: 768px) {
+            header h1 {
+                font-size: 1.8em;
+            }
+
+            .content {
+                padding: 20px;
+            }
+
+            .input-group {
+                flex-direction: column;
+            }
+
+            button {
+                width: 100%;
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <header>
+            <h1>🌐 Web Accessibility Checker</h1>
+            <p>Test web pages for common accessibility issues and WCAG compliance</p>
+        </header>
+
+        <div class="content">
+            <div class="info-section">
+                <h3>What This Tool Checks:</h3>
+                <ul>
+                    <li><strong>Missing Alt Text:</strong> Images without alternative text for screen readers</li>
+                    <li><strong>Color Contrast:</strong> Text that may not meet minimum contrast requirements</li>
+                    <li><strong>ARIA Labels:</strong> Interactive elements missing accessible names</li>
+                    <li><strong>Keyboard Navigation:</strong> Elements that can't be accessed via keyboard</li>
+                    <li><strong>Heading Structure:</strong> Improper heading hierarchy and organization</li>
+                </ul>
+            </div>
+
+            <div class="test-section">
+                <h2>Test a Website</h2>
+                <div class="input-group">
+                    <input 
+                        type="text" 
+                        id="urlInput" 
+                        placeholder="Enter a URL (e.g., https://example.com)"
+                        aria-label="Website URL to test"
+                    >
+                    <button id="testButton" onclick="testWebsite()">
+                        Test Accessibility
+                    </button>
+                </div>
+            </div>
+
+            <div id="errorMessage" class="error-message" role="alert"></div>
+
+            <div id="loading" class="loading">
+                <div class="spinner"></div>
+                <p>Analyzing website accessibility...</p>
+            </div>
+
+            <div id="results" class="results">
+                <div class="summary">
+                    <div class="summary-card">
+                        <h3 id="totalIssues">0</h3>
+                        <p>Total Issues</p>
+                    </div>
+                    <div class="summary-card high">
+                        <h3 id="highIssues">0</h3>
+                        <p>High Severity</p>
+                    </div>
+                    <div class="summary-card medium">
+                        <h3 id="mediumIssues">0</h3>
+                        <p>Medium Severity</p>
+                    </div>
+                    <div class="summary-card low">
+                        <h3 id="lowIssues">0</h3>
+                        <p>Low Severity</p>
+                    </div>
+                </div>
+
+                <div class="categories">
+                    <h3>Issues by Category</h3>
+                    <div id="categoryGrid" class="category-grid"></div>
+                </div>
+
+                <div class="issues">
+                    <h3>Detailed Issues</h3>
+                    <div id="issuesList"></div>
+                </div>
+
+                <div class="export-section">
+                    <button onclick="exportResults()">
+                        📥 Export Report as JSON
+                    </button>
+                </div>
+            </div>
+        </div>
+
+        <footer>
+            <p>Built to help make the web more accessible for everyone</p>
+            <p><a href="https://www.w3.org/WAI/WCAG21/quickref/" target="_blank" rel="noopener">WCAG 2.1 Quick Reference</a></p>
+        </footer>
+    </div>
+
+    <script>
+        let currentResults = null;
+
+        function showError(message) {
+            const errorDiv = document.getElementById('errorMessage');
+            errorDiv.textContent = message;
+            errorDiv.classList.add('active');
+            setTimeout(() => {
+                errorDiv.classList.remove('active');
+            }, 5000);
+        }
+
+        function showLoading(show) {
+            document.getElementById('loading').classList.toggle('active', show);
+        }
+
+        function showResults(show) {
+            document.getElementById('results').classList.toggle('active', show);
+        }
+
+        async function testWebsite() {
+            const urlInput = document.getElementById('urlInput');
+            const url = urlInput.value.trim();
+
+            if (!url) {
+                showError('Please enter a URL to test');
+                return;
+            }
+
+            // Basic URL validation
+            try {
+                new URL(url);
+            } catch (e) {
+                showError('Please enter a valid URL including the protocol (http:// or https://)');
+                return;
+            }
+
+            // Disable button and show loading
+            const testButton = document.getElementById('testButton');
+            testButton.disabled = true;
+            showLoading(true);
+            showResults(false);
+
+            try {
+                const response = await fetch('/api/test', {
+                    method: 'POST',
+                    headers: {
+                        'Content-Type': 'application/json',
+                    },
+                    body: JSON.stringify({ url: url })
+                });
+
+                const data = await response.json();
+
+                if (!response.ok) {
+                    throw new Error(data.error || 'Failed to test website');
+                }
+
+                currentResults = data;
+                displayResults(data);
+                showResults(true);
+
+            } catch (error) {
+                showError(error.message);
+            } finally {
+                showLoading(false);
+                testButton.disabled = false;
+            }
+        }
+
+        function displayResults(data) {
+            // Update summary
+            document.getElementById('totalIssues').textContent = data.summary.total_issues;
+            document.getElementById('highIssues').textContent = data.summary.high;
+            document.getElementById('mediumIssues').textContent = data.summary.medium;
+            document.getElementById('lowIssues').textContent = data.summary.low;
+
+            // Display categories
+            const categoryGrid = document.getElementById('categoryGrid');
+            categoryGrid.innerHTML = '';
+            for (const [category, count] of Object.entries(data.categories)) {
+                const badge = document.createElement('div');
+                badge.className = 'category-badge';
+                badge.innerHTML = `
+                    <strong>${count}</strong>
+                    <span>${category}</span>
+                `;
+                categoryGrid.appendChild(badge);
+            }
+
+            // Display issues
+            const issuesList = document.getElementById('issuesList');
+            issuesList.innerHTML = '';
+
+            if (data.issues.length === 0) {
+                issuesList.innerHTML = '<p style="text-align: center; color: #27ae60; font-size: 1.2em; padding: 20px;">🎉 No accessibility issues found! Great job!</p>';
+                return;
+            }
+
+            data.issues.forEach(issue => {
+                const issueCard = document.createElement('div');
+                issueCard.className = `issue-card ${issue.severity.toLowerCase()}`;
+                issueCard.innerHTML = `
+                    <div class="issue-header">
+                        <div class="issue-title">${escapeHtml(issue.category)}</div>
+                        <span class="severity-badge ${issue.severity.toLowerCase()}">${issue.severity}</span>
+                    </div>
+                    <dl class="issue-details">
+                        <dt>Element:</dt>
+                        <dd><code>${escapeHtml(issue.element)}</code></dd>
+                        
+                        <dt>Location:</dt>
+                        <dd>${escapeHtml(issue.location)}</dd>
+                        
+                        <dt>Description:</dt>
+                        <dd>${escapeHtml(issue.description)}</dd>
+                        
+                        <dt>Recommendation:</dt>
+                        <dd>${escapeHtml(issue.recommendation)}</dd>
+                    </dl>
+                    <div class="wcag-reference">
+                        📋 ${escapeHtml(issue.wcag)}
+                    </div>
+                `;
+                issuesList.appendChild(issueCard);
+            });
+        }
+
+        async function exportResults() {
+            if (!currentResults) {
+                showError('No results to export');
+                return;
+            }
+
+            try {
+                const response = await fetch('/api/export', {
+                    method: 'POST',
+                    headers: {
+                        'Content-Type': 'application/json',
+                    },
+                    body: JSON.stringify(currentResults)
+                });
+
+                if (!response.ok) {
+                    throw new Error('Failed to export results');
+                }
+
+                const blob = await response.blob();
+                const url = window.URL.createObjectURL(blob);
+                const a = document.createElement('a');
+                a.href = url;
+                a.download = response.headers.get('Content-Disposition')?.split('filename=')[1] || 'accessibility_report.json';
+                document.body.appendChild(a);
+                a.click();
+                window.URL.revokeObjectURL(url);
+                document.body.removeChild(a);
+
+            } catch (error) {
+                showError('Failed to export results: ' + error.message);
+            }
+        }
+
+        function escapeHtml(text) {
+            const div = document.createElement('div');
+            div.textContent = text;
+            return div.innerHTML;
+        }
+
+        // Allow pressing Enter to submit
+        document.getElementById('urlInput').addEventListener('keypress', function(e) {
+            if (e.key === 'Enter') {
+                testWebsite();
+            }
+        });
+    </script>
+</body>
+</html>
