@@ -1,0 +1,506 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>JAWS Screen Reader Testing Application</title>
+    <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+    <a href="#main-content" class="skip-link">Skip to main content</a>
+    
+    <header role="banner">
+        <h1>JAWS Screen Reader Testing Application</h1>
+        <p>Comprehensive accessibility testing tool for JAWS users</p>
+    </header>
+
+    <nav role="navigation" aria-label="Main navigation">
+        <ul class="main-nav">
+            <li><a href="#forms-section">Forms</a></li>
+            <li><a href="#navigation-section">Navigation</a></li>
+            <li><a href="#widgets-section">Widgets</a></li>
+            <li><a href="#tables-section">Tables</a></li>
+            <li><a href="#live-regions-section">Live Regions</a></li>
+            <li><a href="#results-section">Results</a></li>
+        </ul>
+    </nav>
+
+    <main id="main-content" role="main">
+        <!-- Forms Section -->
+        <section id="forms-section" aria-labelledby="forms-heading">
+            <h2 id="forms-heading">Form Elements</h2>
+            
+            <form id="test-form" aria-label="Test form with various input types">
+                <div class="form-group">
+                    <label for="text-input">Full Name:</label>
+                    <input type="text" id="text-input" name="fullname" 
+                           aria-required="true" aria-describedby="name-help">
+                    <span id="name-help" class="help-text">Enter your first and last name</span>
+                </div>
+
+                <div class="form-group">
+                    <label for="email-input">Email Address:</label>
+                    <input type="email" id="email-input" name="email" 
+                           aria-required="true" aria-describedby="email-help">
+                    <span id="email-help" class="help-text">We'll never share your email</span>
+                </div>
+
+                <fieldset>
+                    <legend>Subscribe to Newsletter</legend>
+                    <div class="checkbox-group">
+                        <input type="checkbox" id="newsletter" name="newsletter">
+                        <label for="newsletter">Yes, I want to receive updates</label>
+                    </div>
+                    <div class="checkbox-group">
+                        <input type="checkbox" id="terms" name="terms" aria-required="true">
+                        <label for="terms">I agree to the terms and conditions</label>
+                    </div>
+                </fieldset>
+
+                <fieldset>
+                    <legend>Preferred Contact Method</legend>
+                    <div class="radio-group">
+                        <input type="radio" id="contact-email" name="contact" value="email" checked>
+                        <label for="contact-email">Email</label>
+                    </div>
+                    <div class="radio-group">
+                        <input type="radio" id="contact-phone" name="contact" value="phone">
+                        <label for="contact-phone">Phone</label>
+                    </div>
+                    <div class="radio-group">
+                        <input type="radio" id="contact-sms" name="contact" value="sms">
+                        <label for="contact-sms">SMS</label>
+                    </div>
+                </fieldset>
+
+                <div class="form-group">
+                    <label for="country-select">Country:</label>
+                    <select id="country-select" name="country" aria-describedby="country-help">
+                        <option value="">Select a country</option>
+                        <option value="us">United States</option>
+                        <option value="uk">United Kingdom</option>
+                        <option value="ca">Canada</option>
+                        <option value="au">Australia</option>
+                    </select>
+                    <span id="country-help" class="help-text">Select your country of residence</span>
+                </div>
+
+                <div class="form-group">
+                    <label for="comments">Comments:</label>
+                    <textarea id="comments" name="comments" rows="4" 
+                              aria-describedby="comments-help"></textarea>
+                    <span id="comments-help" class="help-text">Optional feedback or comments</span>
+                </div>
+
+                <button type="submit" class="btn btn-primary">Submit Form</button>
+                <button type="reset" class="btn btn-secondary">Reset Form</button>
+            </form>
+        </section>
+
+        <!-- Navigation Elements Section -->
+        <section id="navigation-section" aria-labelledby="navigation-heading">
+            <h2 id="navigation-heading">Navigation Elements</h2>
+            
+            <h3>Breadcrumb Navigation</h3>
+            <nav aria-label="Breadcrumb">
+                <ol class="breadcrumb">
+                    <li><a href="#">Home</a></li>
+                    <li><a href="#">Category</a></li>
+                    <li><a href="#">Subcategory</a></li>
+                    <li aria-current="page">Current Page</li>
+                </ol>
+            </nav>
+
+            <h3>Menu with Submenu</h3>
+            <nav aria-label="Site menu">
+                <ul class="menu" role="menubar">
+                    <li role="none">
+                        <a href="#" role="menuitem">Home</a>
+                    </li>
+                    <li role="none">
+                        <button role="menuitem" aria-haspopup="true" 
+                                aria-expanded="false" id="products-menu">
+                            Products
+                        </button>
+                        <ul role="menu" aria-labelledby="products-menu" class="submenu">
+                            <li role="none">
+                                <a href="#" role="menuitem">Product A</a>
+                            </li>
+                            <li role="none">
+                                <a href="#" role="menuitem">Product B</a>
+                            </li>
+                            <li role="none">
+                                <a href="#" role="menuitem">Product C</a>
+                            </li>
+                        </ul>
+                    </li>
+                    <li role="none">
+                        <a href="#" role="menuitem">About</a>
+                    </li>
+                    <li role="none">
+                        <a href="#" role="menuitem">Contact</a>
+                    </li>
+                </ul>
+            </nav>
+
+            <h3>Link Examples</h3>
+            <ul>
+                <li><a href="#" aria-label="Visit our homepage">Regular Link</a></li>
+                <li><a href="#" target="_blank" rel="noopener noreferrer">
+                    External Link <span class="sr-only">(opens in new window)</span>
+                </a></li>
+                <li><a href="document.pdf" aria-label="Download product brochure (PDF, 2MB)">
+                    Download PDF
+                </a></li>
+            </ul>
+        </section>
+
+        <!-- Interactive Widgets Section -->
+        <section id="widgets-section" aria-labelledby="widgets-heading">
+            <h2 id="widgets-heading">Interactive Widgets</h2>
+            
+            <h3>Buttons</h3>
+            <div class="button-group">
+                <button class="btn btn-primary" aria-label="Primary action button">Primary Button</button>
+                <button class="btn btn-secondary" aria-label="Secondary action button">Secondary Button</button>
+                <button class="btn btn-success" aria-label="Success confirmation button">Success Button</button>
+                <button class="btn btn-danger" aria-label="Delete or cancel action">Danger Button</button>
+                <button class="btn" disabled aria-label="Disabled button, not interactive">Disabled Button</button>
+            </div>
+
+            <h3>Modal Dialog</h3>
+            <button id="open-modal" class="btn btn-primary" aria-label="Open example modal dialog">
+                Open Modal
+            </button>
+            <div id="modal" role="dialog" aria-labelledby="modal-title" 
+                 aria-describedby="modal-description" aria-modal="true" class="modal" hidden>
+                <div class="modal-content">
+                    <h3 id="modal-title">Example Modal Dialog</h3>
+                    <p id="modal-description">This is an example modal dialog for testing JAWS screen reader compatibility.</p>
+                    <button id="close-modal" class="btn btn-secondary" aria-label="Close modal dialog">
+                        Close
+                    </button>
+                </div>
+            </div>
+            <div id="modal-overlay" class="modal-overlay" hidden></div>
+
+            <h3>Tabs</h3>
+            <div class="tabs-container">
+                <div role="tablist" aria-label="Content sections">
+                    <button role="tab" aria-selected="true" aria-controls="tab1-panel" 
+                            id="tab1" class="tab">Tab 1</button>
+                    <button role="tab" aria-selected="false" aria-controls="tab2-panel" 
+                            id="tab2" class="tab" tabindex="-1">Tab 2</button>
+                    <button role="tab" aria-selected="false" aria-controls="tab3-panel" 
+                            id="tab3" class="tab" tabindex="-1">Tab 3</button>
+                </div>
+                <div role="tabpanel" id="tab1-panel" aria-labelledby="tab1" class="tab-panel">
+                    <h4>Content for Tab 1</h4>
+                    <p>This is the first tab panel content with important information.</p>
+                </div>
+                <div role="tabpanel" id="tab2-panel" aria-labelledby="tab2" 
+                     class="tab-panel" hidden>
+                    <h4>Content for Tab 2</h4>
+                    <p>This is the second tab panel with different content.</p>
+                </div>
+                <div role="tabpanel" id="tab3-panel" aria-labelledby="tab3" 
+                     class="tab-panel" hidden>
+                    <h4>Content for Tab 3</h4>
+                    <p>This is the third tab panel with additional information.</p>
+                </div>
+            </div>
+
+            <h3>Accordion</h3>
+            <div class="accordion">
+                <h4>
+                    <button aria-expanded="true" aria-controls="accordion1-content" 
+                            id="accordion1-header" class="accordion-button">
+                        <span>Section 1: Getting Started</span>
+                    </button>
+                </h4>
+                <div id="accordion1-content" role="region" 
+                     aria-labelledby="accordion1-header" class="accordion-content">
+                    <p>Content for the first accordion section. This contains introductory information.</p>
+                </div>
+
+                <h4>
+                    <button aria-expanded="false" aria-controls="accordion2-content" 
+                            id="accordion2-header" class="accordion-button">
+                        <span>Section 2: Advanced Features</span>
+                    </button>
+                </h4>
+                <div id="accordion2-content" role="region" 
+                     aria-labelledby="accordion2-header" class="accordion-content" hidden>
+                    <p>Content for the second accordion section with advanced topics.</p>
+                </div>
+
+                <h4>
+                    <button aria-expanded="false" aria-controls="accordion3-content" 
+                            id="accordion3-header" class="accordion-button">
+                        <span>Section 3: Troubleshooting</span>
+                    </button>
+                </h4>
+                <div id="accordion3-content" role="region" 
+                     aria-labelledby="accordion3-header" class="accordion-content" hidden>
+                    <p>Content for the third accordion section with troubleshooting tips.</p>
+                </div>
+            </div>
+        </section>
+
+        <!-- Data Tables Section -->
+        <section id="tables-section" aria-labelledby="tables-heading">
+            <h2 id="tables-heading">Data Tables</h2>
+            
+            <table id="data-table" aria-label="Employee information table">
+                <caption>Employee Directory (sortable columns)</caption>
+                <thead>
+                    <tr>
+                        <th scope="col">
+                            <button class="sort-button" data-column="0" aria-label="Sort by Name">
+                                Name <span aria-hidden="true">↕</span>
+                            </button>
+                        </th>
+                        <th scope="col">
+                            <button class="sort-button" data-column="1" aria-label="Sort by Department">
+                                Department <span aria-hidden="true">↕</span>
+                            </button>
+                        </th>
+                        <th scope="col">
+                            <button class="sort-button" data-column="2" aria-label="Sort by Email">
+                                Email <span aria-hidden="true">↕</span>
+                            </button>
+                        </th>
+                        <th scope="col">
+                            <button class="sort-button" data-column="3" aria-label="Sort by Status">
+                                Status <span aria-hidden="true">↕</span>
+                            </button>
+                        </th>
+                    </tr>
+                </thead>
+                <tbody>
+                    <tr>
+                        <td>John Smith</td>
+                        <td>Engineering</td>
+                        <td>john.smith@example.com</td>
+                        <td>Active</td>
+                    </tr>
+                    <tr>
+                        <td>Sarah Johnson</td>
+                        <td>Marketing</td>
+                        <td>sarah.j@example.com</td>
+                        <td>Active</td>
+                    </tr>
+                    <tr>
+                        <td>Michael Brown</td>
+                        <td>Sales</td>
+                        <td>m.brown@example.com</td>
+                        <td>On Leave</td>
+                    </tr>
+                    <tr>
+                        <td>Emily Davis</td>
+                        <td>Engineering</td>
+                        <td>emily.d@example.com</td>
+                        <td>Active</td>
+                    </tr>
+                    <tr>
+                        <td>David Wilson</td>
+                        <td>HR</td>
+                        <td>d.wilson@example.com</td>
+                        <td>Active</td>
+                    </tr>
+                </tbody>
+            </table>
+        </section>
+
+        <!-- ARIA Live Regions Section -->
+        <section id="live-regions-section" aria-labelledby="live-regions-heading">
+            <h2 id="live-regions-heading">ARIA Live Regions</h2>
+            
+            <h3>Polite Live Region</h3>
+            <p>Tests announcements that wait for the user to finish current activity.</p>
+            <button id="polite-trigger" class="btn btn-primary" 
+                    aria-label="Trigger polite announcement">
+                Update Status (Polite)
+            </button>
+            <div id="polite-region" role="status" aria-live="polite" aria-atomic="true" 
+                 class="live-region">
+                <p>Waiting for update...</p>
+            </div>
+
+            <h3>Assertive Live Region</h3>
+            <p>Tests immediate announcements that interrupt current activity.</p>
+            <button id="assertive-trigger" class="btn btn-danger" 
+                    aria-label="Trigger assertive announcement">
+                Urgent Alert (Assertive)
+            </button>
+            <div id="assertive-region" role="alert" aria-live="assertive" aria-atomic="true" 
+                 class="live-region alert-region">
+                <p>No alerts at this time.</p>
+            </div>
+
+            <h3>Dynamic Content Timer</h3>
+            <button id="timer-start" class="btn btn-primary" aria-label="Start countdown timer">
+                Start Timer
+            </button>
+            <button id="timer-stop" class="btn btn-secondary" aria-label="Stop countdown timer" disabled>
+                Stop Timer
+            </button>
+            <div id="timer-display" role="timer" aria-live="polite" aria-atomic="true" 
+                 class="live-region timer-display">
+                <p>Timer: <span id="timer-value">10</span> seconds</p>
+            </div>
+        </section>
+
+        <!-- Results Panel Section -->
+        <section id="results-section" aria-labelledby="results-heading">
+            <h2 id="results-heading">Testing Results Panel</h2>
+            
+            <div class="results-panel">
+                <h3>JAWS Screen Reader Test Checklist</h3>
+                <form id="checklist-form" aria-label="JAWS testing checklist">
+                    <fieldset>
+                        <legend>Form Elements Testing</legend>
+                        <div class="checklist-item">
+                            <input type="checkbox" id="check-labels" name="check-labels">
+                            <label for="check-labels">All form inputs have associated labels</label>
+                        </div>
+                        <div class="checklist-item">
+                            <input type="checkbox" id="check-required" name="check-required">
+                            <label for="check-required">Required fields are announced properly</label>
+                        </div>
+                        <div class="checklist-item">
+                            <input type="checkbox" id="check-errors" name="check-errors">
+                            <label for="check-errors">Error messages are read by JAWS</label>
+                        </div>
+                        <div class="checklist-item">
+                            <input type="checkbox" id="check-help" name="check-help">
+                            <label for="check-help">Help text is associated and announced</label>
+                        </div>
+                    </fieldset>
+
+                    <fieldset>
+                        <legend>Navigation Testing</legend>
+                        <div class="checklist-item">
+                            <input type="checkbox" id="check-headings" name="check-headings">
+                            <label for="check-headings">Heading hierarchy is logical (H1-H6)</label>
+                        </div>
+                        <div class="checklist-item">
+                            <input type="checkbox" id="check-landmarks" name="check-landmarks">
+                            <label for="check-landmarks">Landmarks are identified correctly</label>
+                        </div>
+                        <div class="checklist-item">
+                            <input type="checkbox" id="check-skip" name="check-skip">
+                            <label for="check-skip">Skip link works and is announced</label>
+                        </div>
+                        <div class="checklist-item">
+                            <input type="checkbox" id="check-links" name="check-links">
+                            <label for="check-links">Link purposes are clear and descriptive</label>
+                        </div>
+                    </fieldset>
+
+                    <fieldset>
+                        <legend>Interactive Widgets Testing</legend>
+                        <div class="checklist-item">
+                            <input type="checkbox" id="check-buttons" name="check-buttons">
+                            <label for="check-buttons">Button roles and labels are announced</label>
+                        </div>
+                        <div class="checklist-item">
+                            <input type="checkbox" id="check-modal" name="check-modal">
+                            <label for="check-modal">Modal traps focus and announces properly</label>
+                        </div>
+                        <div class="checklist-item">
+                            <input type="checkbox" id="check-tabs" name="check-tabs">
+                            <label for="check-tabs">Tab navigation works with arrow keys</label>
+                        </div>
+                        <div class="checklist-item">
+                            <input type="checkbox" id="check-accordion" name="check-accordion">
+                            <label for="check-accordion">Accordion states (expanded/collapsed) announced</label>
+                        </div>
+                    </fieldset>
+
+                    <fieldset>
+                        <legend>Tables and Data Testing</legend>
+                        <div class="checklist-item">
+                            <input type="checkbox" id="check-headers" name="check-headers">
+                            <label for="check-headers">Table headers are associated with cells</label>
+                        </div>
+                        <div class="checklist-item">
+                            <input type="checkbox" id="check-caption" name="check-caption">
+                            <label for="check-caption">Table caption provides context</label>
+                        </div>
+                        <div class="checklist-item">
+                            <input type="checkbox" id="check-sort" name="check-sort">
+                            <label for="check-sort">Sort functionality is accessible</label>
+                        </div>
+                    </fieldset>
+
+                    <fieldset>
+                        <legend>Live Regions Testing</legend>
+                        <div class="checklist-item">
+                            <input type="checkbox" id="check-polite" name="check-polite">
+                            <label for="check-polite">Polite updates announced appropriately</label>
+                        </div>
+                        <div class="checklist-item">
+                            <input type="checkbox" id="check-assertive" name="check-assertive">
+                            <label for="check-assertive">Assertive alerts interrupt properly</label>
+                        </div>
+                        <div class="checklist-item">
+                            <input type="checkbox" id="check-atomic" name="check-atomic">
+                            <label for="check-atomic">Atomic regions read complete content</label>
+                        </div>
+                    </fieldset>
+
+                    <fieldset>
+                        <legend>Keyboard Navigation Testing</legend>
+                        <div class="checklist-item">
+                            <input type="checkbox" id="check-tab-order" name="check-tab-order">
+                            <label for="check-tab-order">Tab order is logical and intuitive</label>
+                        </div>
+                        <div class="checklist-item">
+                            <input type="checkbox" id="check-focus" name="check-focus">
+                            <label for="check-focus">Focus indicators are visible</label>
+                        </div>
+                        <div class="checklist-item">
+                            <input type="checkbox" id="check-keyboard" name="check-keyboard">
+                            <label for="check-keyboard">All interactive elements accessible via keyboard</label>
+                        </div>
+                    </fieldset>
+                </form>
+
+                <h3>Observations and Issues</h3>
+                <div class="observations-panel">
+                    <label for="observations-input">Record your findings:</label>
+                    <textarea id="observations-input" rows="8" 
+                              aria-describedby="observations-help"
+                              placeholder="Document any issues, unexpected behavior, or observations..."></textarea>
+                    <span id="observations-help" class="help-text">
+                        Include component name, issue description, and JAWS version
+                    </span>
+                    <div class="button-group">
+                        <button id="save-observations" class="btn btn-success" 
+                                aria-label="Save observations to local storage">
+                            Save Observations
+                        </button>
+                        <button id="clear-observations" class="btn btn-secondary" 
+                                aria-label="Clear all observations">
+                            Clear
+                        </button>
+                        <button id="export-results" class="btn btn-primary" 
+                                aria-label="Export results as text file">
+                            Export Results
+                        </button>
+                    </div>
+                    <div id="save-status" role="status" aria-live="polite" class="status-message"></div>
+                </div>
+            </div>
+        </section>
+    </main>
+
+    <footer role="contentinfo">
+        <p>JAWS Screen Reader Testing Application &copy; 2026</p>
+        <p>Use this application to test accessibility with JAWS screen reader</p>
+    </footer>
+
+    <script src="script.js"></script>
+</body>
+</html>
